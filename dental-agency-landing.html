@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wise Paid Media — AI-Powered Patient Acquisition System for Implant Dentistry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFFFF;
+    --bg-2:#F3F8FB;
+    --card:#FFFFFF;
+    --line:#E2EAF2;
+    --txt:#0F1F33;
+    --muted:#5B6C83;
+    --teal:#0891B2;
+    --teal-deep:#0E7490;
+    --teal-dim:rgba(8,145,178,.08);
+    --cta:#F97316;
+    --cta-dark:#EA6A0A;
+    --ok:#16A34A;
+    --bad:#DC2626;
+    --grad:linear-gradient(120deg,#06B6D4,#0E7490);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:'Inter',sans-serif;line-height:1.6;overflow-x:hidden}
+  h1,h2,h3,.brand{font-family:'Space Grotesk',sans-serif}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--teal-deep);background:var(--teal-dim);border:1px solid rgba(8,145,178,.22);padding:7px 16px;border-radius:100px;margin-bottom:22px}
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn{display:inline-flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;border-radius:12px;padding:16px 30px;cursor:pointer;border:none;text-decoration:none;transition:.2s}
+  .btn-cta{background:var(--cta);color:#fff;box-shadow:0 8px 24px rgba(249,115,22,.28)}
+  .btn-cta:hover{background:var(--cta-dark);transform:translateY(-2px);box-shadow:0 14px 34px rgba(249,115,22,.35)}
+  .sub-note{font-size:13px;color:var(--muted);margin-top:12px}
+  section{position:relative}
+  .sec{padding:96px 0}
+  .sec-head{max-width:760px;margin:0 auto 56px;text-align:center}
+  .sec-head h2{font-size:clamp(28px,3.6vw,42px);line-height:1.15;letter-spacing:-.015em;margin-bottom:16px}
+  .sec-head p{color:var(--muted);font-size:17px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 4px 20px rgba(15,31,51,.04)}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:70px}
+  .brand{font-size:19px;font-weight:700;display:flex;align-items:center;gap:10px;color:var(--txt);text-decoration:none}
+  .brand-mark{width:32px;height:32px;border-radius:9px;background:var(--grad);display:grid;place-items:center;color:#fff;font-weight:800;font-size:15px}
+  .nav-links{display:flex;gap:28px;font-size:14.5px}
+  .nav-links a{color:var(--muted);text-decoration:none;transition:.2s}
+  .nav-links a:hover{color:var(--txt)}
+  .nav-cta{padding:11px 20px;font-size:14px}
+  @media(max-width:900px){.nav-links{display:none}}
+
+  /* HERO */
+  .hero{padding:76px 0 60px;text-align:center;background:
+    radial-gradient(900px 420px at 50% -10%,rgba(6,182,212,.08),transparent 60%),
+    linear-gradient(180deg,#FBFDFF, #fff)}
+  .hero h1{font-size:clamp(32px,5vw,56px);line-height:1.12;letter-spacing:-.02em;font-weight:700;max-width:920px;margin:0 auto 20px}
+  .hero p.lead{font-size:18.5px;color:var(--muted);max-width:720px;margin:0 auto 32px}
+  .ab-switch{display:inline-flex;gap:4px;background:var(--bg-2);border:1px solid var(--line);border-radius:100px;padding:4px;margin-bottom:26px}
+  .ab-switch button{border:none;background:transparent;font:600 12px 'Inter';color:var(--muted);padding:6px 14px;border-radius:100px;cursor:pointer}
+  .ab-switch button.on{background:var(--teal);color:#fff}
+  .ab-note{font-size:11px;color:#9AA8BC;margin-left:10px}
+  .badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:26px}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--txt);background:#fff;border:1px solid var(--line);border-radius:100px;padding:8px 16px;box-shadow:0 2px 8px rgba(15,31,51,.04)}
+  .badge span{font-size:14px}
+
+  /* VIDEO (dark island inside light page) */
+  .video-shell{max-width:860px;margin:44px auto 0;position:relative;border-radius:20px;padding:1px;background:linear-gradient(140deg,rgba(6,182,212,.55),rgba(15,31,51,.15) 40%,rgba(249,115,22,.45))}
+  .video{--card:#0D1424;--line:rgba(148,163,184,.16);--txt:#E7ECF5;--muted:#8A96AB;--lime:#B4F53C;--grad:linear-gradient(120deg,#22D3EE 0%,#7DD3FC 45%,#B4F53C 100%);
+    position:relative;border-radius:19px;overflow:hidden;aspect-ratio:16/9;background:
+    radial-gradient(500px 260px at 30% 30%,rgba(34,211,238,.16),transparent),
+    radial-gradient(400px 240px at 75% 75%,rgba(125,211,252,.09),transparent),#0A101E;
+    display:grid;place-items:center;cursor:pointer;color:#E7ECF5}
+  .video .grid-lines{position:absolute;inset:0;background:
+    linear-gradient(rgba(148,163,184,.05) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(148,163,184,.05) 1px,transparent 1px);background-size:44px 44px}
+  .play{position:relative;width:92px;height:92px;border-radius:50%;background:var(--cta);display:grid;place-items:center;transition:.25s;box-shadow:0 0 60px rgba(249,115,22,.4)}
+  .video:hover .play{transform:scale(1.08)}
+  .play svg{margin-left:5px}
+  .video-tag{position:absolute;bottom:16px;left:16px;background:rgba(5,8,15,.75);backdrop-filter:blur(6px);border:1px solid rgba(148,163,184,.16);border-radius:9px;padding:8px 14px;font-size:13px;color:#8A96AB}
+  .video-tag b{color:#E7ECF5}
+  .video-live{position:absolute;top:16px;right:16px;background:rgba(5,8,15,.75);border:1px solid rgba(148,163,184,.16);border-radius:100px;padding:6px 14px;font-size:12px;font-weight:600;color:#22D3EE;display:flex;gap:7px;align-items:center}
+
+  /* VSL internals (dark scoped) */
+  .v-cover{position:absolute;inset:0;display:grid;place-items:center;z-index:5;transition:opacity .5s}
+  .v-cover.off{opacity:0;pointer-events:none}
+  .v-stage{position:absolute;inset:0;z-index:4}
+  .v-scene{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 6%}
+  .v-scene.on{display:flex}
+  .v-scene .l1,.v-scene .l2,.v-scene .l3{opacity:0;transform:translateY(18px)}
+  .v-scene.on .l1{animation:vUp .6s .1s forwards}
+  .v-scene.on .l2{animation:vUp .6s .7s forwards}
+  .v-scene.on .l3{animation:vUp .6s 1.4s forwards}
+  @keyframes vUp{to{opacity:1;transform:translateY(0)}}
+  .v-line{font-family:'Space Grotesk';font-weight:700;font-size:clamp(22px,3.6vw,42px);line-height:1.2;letter-spacing:-.01em;color:#E7ECF5}
+  .v-line .vgrad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .v-bad{color:#F87171;text-decoration:line-through;text-decoration-thickness:3px}
+  .v-small{font-size:clamp(14px,1.8vw,20px);color:#8A96AB;font-weight:500}
+  .v-huge{font-family:'Space Grotesk';font-weight:700;font-size:clamp(40px,7vw,84px);margin:10px 0;color:#E7ECF5}
+  .v-foot{display:block;font-size:11px;color:#576073;margin-top:8px}
+  .v-pipe{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;margin-top:26px}
+  .v-chip{background:#0D1424;border:1px solid rgba(34,211,238,.35);border-radius:12px;padding:12px 18px;font-family:'Space Grotesk';font-weight:600;font-size:clamp(12px,1.5vw,16px);opacity:0;transform:scale(.7);color:#E7ECF5}
+  .v-chip.lime{border-color:rgba(180,245,60,.5);color:#B4F53C}
+  .v-arr{color:#22D3EE;font-size:20px;opacity:0}
+  .v-scene.on .c1{animation:vPop .45s .5s forwards}
+  .v-scene.on .c2{animation:vUp .3s 1.1s forwards}
+  .v-scene.on .c3{animation:vPop .45s 1.5s forwards}
+  .v-scene.on .c4{animation:vUp .3s 2.1s forwards}
+  .v-scene.on .c5{animation:vPop .45s 2.5s forwards}
+  .v-scene.on .c6{animation:vUp .3s 3.1s forwards}
+  .v-scene.on .c7{animation:vPop .55s 3.5s forwards}
+  @keyframes vPop{60%{transform:scale(1.08)}to{opacity:1;transform:scale(1)}}
+  .v-chartbox{position:relative;width:min(520px,92%);margin-top:18px}
+  .v-chart{width:100%;height:auto}
+  #growLine{stroke-dasharray:600;stroke-dashoffset:600}
+  .v-scene.on #growLine{animation:vDraw 2.2s .6s forwards ease-out}
+  @keyframes vDraw{to{stroke-dashoffset:0}}
+  .v-scene.on #growArea{animation:vFade 1s 2.3s forwards}
+  .v-scene.on #growDot{animation:vFade .4s 2.7s forwards}
+  @keyframes vFade{to{opacity:1}}
+  .v-chart-badge{position:absolute;top:-6px;right:0;background:rgba(180,245,60,.1);border:1px solid rgba(180,245,60,.35);color:#B4F53C;font-family:'Space Grotesk';font-weight:700;font-size:clamp(13px,1.8vw,17px);border-radius:100px;padding:8px 16px;opacity:0}
+  .v-scene.on .v-chart-badge{animation:vPop .5s 2.8s forwards}
+  .v-huge.down{color:#B4F53C;display:flex;align-items:center;gap:14px;justify-content:center}
+  .v-downarrow{font-size:.5em;animation:vBounce 1.2s infinite}
+  @keyframes vBounce{0%,100%{transform:translateY(-4px)}50%{transform:translateY(6px)}}
+  .v-beforeafter{display:grid;gap:10px;width:min(440px,88%);margin:6px 0 14px}
+  .v-ba{display:grid;grid-template-columns:64px 1fr 60px;gap:12px;align-items:center;font-size:12.5px;color:#8A96AB}
+  .v-ba-bar{height:14px;background:rgba(148,163,184,.1);border-radius:100px;overflow:hidden}
+  .v-ba-bar i{display:block;height:100%;width:0;border-radius:100px}
+  .ba-before{background:#F87171}
+  .ba-after{background:var(--grad)}
+  .v-scene.on .ba-before{animation:vGrowBar 1s .8s forwards ease-out;--bw:92%}
+  .v-scene.on .ba-after{animation:vGrowBar 1.2s 1.6s forwards ease-out;--bw:44%}
+  @keyframes vGrowBar{to{width:var(--bw)}}
+  .v-ba-val{text-align:right;font-family:'Space Grotesk';font-weight:700;color:#E7ECF5;font-size:14px}
+  .lime-t{color:#B4F53C}
+  .v-rings{display:flex;gap:clamp(24px,6vw,70px);margin-top:20px;justify-content:center}
+  .v-ring{position:relative;width:clamp(110px,16vw,150px);text-align:center}
+  .v-ring svg{width:100%;height:auto}
+  .v-ring-num{position:absolute;top:0;left:0;right:0;aspect-ratio:1;display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:clamp(20px,3vw,30px);color:#E7ECF5}
+  .v-ring-lbl{font-size:clamp(11px,1.4vw,13.5px);color:#8A96AB;margin-top:8px}
+  .v-ring-lbl b{display:block;font-size:.92em;margin-top:2px}
+  .v-replay{margin-top:18px;background:transparent;border:1px solid rgba(148,163,184,.3);color:#8A96AB;border-radius:100px;padding:9px 20px;font-size:13px;cursor:pointer;font-family:'Inter'}
+  .v-replay:hover{color:#E7ECF5;border-color:#22D3EE}
+  .v-progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(148,163,184,.12)}
+  .v-progress i{display:block;height:100%;width:0;background:var(--grad)}
+  .v-mute{position:absolute;top:14px;left:14px;z-index:6;background:rgba(5,8,15,.75);border:1px solid rgba(148,163,184,.3);color:#E7ECF5;border-radius:100px;width:40px;height:40px;font-size:16px;cursor:pointer;display:none}
+  .v-mute.show{display:block}
+  .v-mute:hover{border-color:#22D3EE}
+  .v-btn-cta{display:inline-flex;align-items:center;gap:10px;font-family:'Space Grotesk';font-weight:700;font-size:16px;border-radius:12px;padding:16px 30px;background:#F97316;color:#fff;text-decoration:none;margin-top:26px}
+
+  /* FUNNEL LEAKS */
+  .funnel-band{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .funnel{display:grid;grid-template-columns:repeat(11,auto);align-items:center;justify-content:center;gap:6px;margin-bottom:8px}
+  .f-stage{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-align:center;min-width:118px;box-shadow:0 4px 14px rgba(15,31,51,.05)}
+  .f-stage .fi{font-size:22px;display:block;margin-bottom:6px}
+  .f-stage b{font-family:'Space Grotesk';font-size:14px}
+  .f-arr{color:#B6C4D6;font-size:18px;padding:0 2px}
+  .leaks{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:30px 0 34px}
+  .leak{display:inline-flex;align-items:center;gap:9px;background:#FEF2F2;border:1px solid #FECACA;color:#B91C1C;font-weight:600;font-size:14px;border-radius:100px;padding:10px 18px}
+  .leak-drip{text-align:center;font-size:12px;color:var(--bad);letter-spacing:.25em;margin-top:-2px;margin-bottom:6px}
+  .funnel-quote{max-width:640px;margin:0 auto;text-align:center;font-family:'Space Grotesk';font-size:clamp(19px,2.4vw,25px);font-weight:600;line-height:1.4}
+  .funnel-quote em{color:var(--teal-deep);font-style:normal}
+  @media(max-width:980px){.funnel{grid-template-columns:repeat(3,auto)}.f-arr{display:none}}
+
+  /* BELIEF SHIFT */
+  .belief{text-align:center}
+  .belief h2{font-size:clamp(28px,4vw,46px);letter-spacing:-.02em;line-height:1.12;margin-bottom:8px}
+  .belief .sysline{font-family:'Space Grotesk';font-size:clamp(20px,2.6vw,30px);font-weight:600;color:var(--teal-deep);margin-bottom:30px}
+  .belief p{max-width:620px;margin:0 auto 14px;color:var(--muted);font-size:17.5px}
+  .belief p b{color:var(--txt)}
+  .belief .punch{margin-top:26px;display:inline-block;background:var(--teal-dim);border:1px solid rgba(8,145,178,.25);border-radius:14px;padding:18px 30px;font-family:'Space Grotesk';font-weight:600;font-size:clamp(16px,2vw,20px);color:var(--teal-deep)}
+
+  /* OS TIMELINE */
+  .os-band{background:linear-gradient(180deg,#F3F8FB,#EAF3F8);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .os{position:relative;max-width:820px;margin:0 auto}
+  .os-line{position:absolute;left:31px;top:10px;bottom:10px;width:3px;background:linear-gradient(180deg,#06B6D4,#0E7490);border-radius:100px;transform:scaleY(0);transform-origin:top;transition:transform 1.4s ease}
+  .os.lit .os-line{transform:scaleY(1)}
+  .os-step{position:relative;display:grid;grid-template-columns:64px 1fr;gap:22px;padding:22px 0;opacity:0;transform:translateY(26px);transition:.7s ease}
+  .os-step.lit{opacity:1;transform:none}
+  .os-node{width:64px;height:64px;border-radius:18px;background:#fff;border:2px solid rgba(8,145,178,.35);display:grid;place-items:center;font-size:26px;box-shadow:0 6px 18px rgba(8,145,178,.14);z-index:1}
+  .os-body{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:0 6px 22px rgba(15,31,51,.05)}
+  .os-body h3{font-size:19px;letter-spacing:.04em;margin-bottom:4px;color:var(--teal-deep)}
+  .os-body .os-desc{font-size:15px;color:var(--muted);margin-bottom:12px}
+  .os-tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .os-tool{font-size:12.5px;font-weight:600;background:var(--bg-2);border:1px solid var(--line);border-radius:100px;padding:5px 13px;color:var(--txt)}
+  .os-outcome{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ok);background:#F0FDF4;border:1px solid #BBF7D0;border-radius:100px;padding:6px 15px}
+
+  /* JOURNEY STRIP */
+  .journey{margin-top:70px}
+  .journey h3{text-align:center;font-size:clamp(20px,2.6vw,28px);margin-bottom:34px;letter-spacing:-.01em}
+  .j-row{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}
+  .j-step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 12px;text-align:center;position:relative;box-shadow:0 4px 14px rgba(15,31,51,.04)}
+  .j-step .ji{font-size:20px;display:block;margin-bottom:8px}
+  .j-step b{display:block;font-size:12.5px;line-height:1.35;font-family:'Space Grotesk';margin-bottom:8px}
+  .j-step span{display:block;font-size:10.5px;color:var(--muted);line-height:1.4}
+  .j-step:not(:last-child):after{content:"→";position:absolute;right:-11px;top:38%;color:var(--teal);font-size:13px;z-index:1}
+  @media(max-width:980px){.j-row{grid-template-columns:repeat(4,1fr)}.j-step:nth-child(4):after{display:none}}
+  @media(max-width:600px){.j-row{grid-template-columns:repeat(2,1fr)}.j-step:after{display:none}}
+
+  /* RESULTS */
+  .quote-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:56px}
+  .quote{padding:30px 28px}
+  .quote .stars{color:#F59E0B;letter-spacing:3px;margin-bottom:14px;font-size:14px}
+  .quote p{font-size:15.5px;color:#3D4E66;margin-bottom:20px}
+  .quote .who{display:flex;align-items:center;gap:12px}
+  .quote .av{width:44px;height:44px;border-radius:50%;background:var(--grad);opacity:.7}
+  .quote .who b{display:block;font-size:14.5px}
+  .quote .who span{font-size:12.5px;color:var(--muted)}
+  .case{display:grid;grid-template-columns:1.1fr .9fr;gap:0;overflow:hidden}
+  .case-l{padding:34px 32px}
+  .case-l .cs-tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal-deep);background:var(--teal-dim);border-radius:100px;padding:5px 13px;margin-bottom:16px}
+  .case-l h3{font-size:22px;margin-bottom:18px}
+  .cs-row{display:grid;grid-template-columns:96px 1fr;gap:12px;font-size:14.5px;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .cs-row b{color:var(--teal-deep);font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding-top:2px}
+  .cs-row span{color:#3D4E66}
+  .cs-quote{margin-top:18px;font-style:italic;color:var(--muted);font-size:14px;border-left:3px solid var(--teal);padding-left:14px}
+  .case-r{background:var(--bg-2);border-left:1px solid var(--line);padding:34px 32px;display:flex;flex-direction:column;justify-content:center;gap:18px}
+  .cs-nums{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .cs-num{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+  .cs-num .v{font-family:'Space Grotesk';font-weight:700;font-size:23px;color:var(--teal-deep)}
+  .cs-num .k{font-size:11.5px;color:var(--muted)}
+  .cs-chart{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px}
+  .cs-chart .t{font-size:11px;font-weight:700;letter-spacing:.1em;color:var(--muted);margin-bottom:12px}
+  .cs-bar{display:grid;grid-template-columns:56px 1fr 52px;gap:10px;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:9px}
+  .cs-track{height:10px;background:#EDF2F7;border-radius:100px;overflow:hidden}
+  .cs-fill{height:100%;border-radius:100px}
+  .sample-note{text-align:center;font-size:12px;color:#9AA8BC;margin-top:20px}
+  @media(max-width:840px){.quote-grid{grid-template-columns:1fr}.case{grid-template-columns:1fr}.case-r{border-left:none;border-top:1px solid var(--line)}}
+
+  /* COMPARISON */
+  .cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;overflow:hidden}
+  .cmp th,.cmp td{padding:13px 16px;text-align:center;border-bottom:1px solid var(--line)}
+  .cmp th{font-family:'Space Grotesk';font-size:14px;background:var(--bg-2)}
+  .cmp td:first-child,.cmp th:first-child{text-align:left;font-weight:600;color:var(--txt)}
+  .cmp .ours{background:rgba(8,145,178,.06)}
+  .cmp th.ours{background:var(--teal);color:#fff}
+  .yes{color:var(--ok);font-weight:800}
+  .no{color:#C3CFDD;font-weight:700}
+  .cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 22px rgba(15,31,51,.05)}
+
+  /* FIT */
+  .fit-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .fit{padding:30px 28px}
+  .fit h3{font-size:19px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+  .fit ul{list-style:none;display:grid;gap:12px}
+  .fit li{display:flex;gap:11px;font-size:15px;color:#3D4E66}
+  .fit .mk{flex:none;font-weight:800;margin-top:1px}
+  .fit.good .mk{color:var(--ok)}
+  .fit.badfit .mk{color:var(--bad)}
+  @media(max-width:840px){.fit-grid{grid-template-columns:1fr}}
+
+  /* TEAM */
+  .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .tm{padding:28px 24px;text-align:center}
+  .tm .ph{width:96px;height:96px;border-radius:50%;margin:0 auto 16px;background:linear-gradient(135deg,#CFEAF2,#9AD6E4);display:grid;place-items:center;font-size:34px}
+  .tm b{font-family:'Space Grotesk';font-size:17px;display:block}
+  .tm .role{font-size:12.5px;font-weight:600;color:var(--teal-deep);margin:3px 0 10px}
+  .tm p{font-size:13.5px;color:var(--muted)}
+  @media(max-width:840px){.team-grid{grid-template-columns:1fr}}
+
+  /* NEXT STEPS */
+  .next-band{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .next-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px}
+  .nx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;gap:14px;align-items:flex-start}
+  .nx .ni{flex:none;width:38px;height:38px;border-radius:10px;background:var(--teal-dim);border:1px solid rgba(8,145,178,.25);display:grid;place-items:center;font-size:17px}
+  .nx b{display:block;font-size:14.5px;font-family:'Space Grotesk';margin-bottom:3px}
+  .nx span{font-size:12.5px;color:var(--muted)}
+  @media(max-width:840px){.next-grid{grid-template-columns:1fr}}
+
+  /* FAQ */
+  .faq{max-width:800px;margin:0 auto}
+  .faq-lead{text-align:center;font-family:'Space Grotesk';font-weight:600;font-size:clamp(16px,2vw,19px);color:var(--teal-deep);margin-bottom:36px}
+  .qa{border:1px solid var(--line);border-radius:14px;margin-bottom:12px;background:#fff;overflow:hidden}
+  .qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;font-weight:600;font-size:15.5px;font-family:'Space Grotesk'}
+  .qa summary::-webkit-details-marker{display:none}
+  .qa summary:after{content:"+";font-size:22px;color:var(--teal);flex:none;transition:.25s}
+  .qa[open] summary:after{transform:rotate(45deg)}
+  .qa .a{padding:0 22px 20px;font-size:14.5px;color:#3D4E66}
+
+  /* FINAL CTA */
+  .final{padding:110px 0;text-align:center;background:
+    radial-gradient(700px 340px at 50% 115%,rgba(249,115,22,.08),transparent 60%),
+    radial-gradient(700px 340px at 50% -20%,rgba(6,182,212,.09),transparent 60%)}
+  .final h2{font-size:clamp(30px,4.4vw,48px);letter-spacing:-.02em;line-height:1.12;max-width:800px;margin:0 auto 18px}
+  .final p{color:var(--muted);font-size:17px;max-width:600px;margin:0 auto 36px}
+
+  /* ============ WISE ADVERTISEMENT AI PROMO (12s loop) ============ */
+  .wa{--blue:#2859A8;--green:#22C55E;--worange:#F59E0B;--ink:#1E293B;--wmut:#64748B;--wline:#DCE6F5;
+      position:relative;width:min(880px,100%);aspect-ratio:16/9;background:#fff;border-radius:22px;overflow:hidden;margin:0 auto 64px;
+      box-shadow:0 24px 70px rgba(40,89,168,.14), 0 4px 18px rgba(30,41,59,.06);border:1px solid var(--wline)}
+  .wa-scene{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4%}
+  .wa-scene.on{display:flex}
+  .wa-fade{opacity:0;transform:translateY(14px)}
+  .on .wa-fade{animation:waUp .55s forwards}
+  .on .wa-fade.d1{animation-delay:.15s}
+  .on .wa-fade.d2{animation-delay:.4s}
+  @keyframes waUp{to{opacity:1;transform:none}}
+  .wa-ai{position:relative;width:clamp(70px,12%,104px);aspect-ratio:1;margin-bottom:26px}
+  .wa-ai .core{position:absolute;inset:0;border-radius:28%;background:linear-gradient(135deg,#2859A8,#3B77D8);display:grid;place-items:center;
+      box-shadow:0 12px 30px rgba(40,89,168,.35);animation:waPulse 1.6s ease-in-out infinite}
+  .wa-ai .core svg{width:52%;height:52%}
+  .wa-ai .ring{position:absolute;inset:0;border-radius:32%;border:2px solid rgba(40,89,168,.4);animation:waRing 1.6s ease-out infinite}
+  .wa-ai .ring.r2{animation-delay:.5s}
+  @keyframes waPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  @keyframes waRing{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.65);opacity:0}}
+  .wa-title{font-size:clamp(26px,4.6vw,46px);font-weight:800;color:var(--ink);letter-spacing:-.02em;font-family:'Inter',sans-serif}
+  .wa-title .b{color:var(--blue)}
+  .wa-sub{font-size:clamp(13px,1.9vw,18px);color:var(--wmut);font-weight:500;margin-top:10px}
+  .wa-flowrow{display:flex;align-items:center;gap:clamp(20px,6%,64px);width:100%;justify-content:center}
+  .wa-leads{display:grid;gap:12px}
+  .wa-lead{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--wline);border-radius:12px;padding:9px 15px;
+      font-size:clamp(11px,1.5vw,13.5px);font-weight:600;color:var(--ink);box-shadow:0 5px 14px rgba(30,41,59,.07);opacity:0}
+  .on .wa-lead{animation:waSlideIn .5s forwards, waDrift 1.6s 1s forwards}
+  .on .wa-lead:nth-child(1){animation-delay:.1s,.9s}
+  .on .wa-lead:nth-child(2){animation-delay:.25s,1.1s}
+  .on .wa-lead:nth-child(3){animation-delay:.4s,1.3s}
+  .on .wa-lead:nth-child(4){animation-delay:.55s,1.5s}
+  @keyframes waSlideIn{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:none}}
+  @keyframes waDrift{to{transform:translateX(26px);opacity:.35}}
+  .wa-lead .em{font-size:1.25em}
+  .wa-brainbox{position:relative}
+  .wa-brain{position:relative;width:clamp(92px,15vw,136px);aspect-ratio:1;border-radius:50%;
+      background:radial-gradient(circle at 34% 30%,#4C86E8,#2859A8);display:grid;place-items:center;
+      box-shadow:0 0 0 10px rgba(40,89,168,.08),0 0 44px rgba(40,89,168,.45);animation:waPulse 1.8s infinite}
+  .wa-brain svg{width:50%;height:50%}
+  .wa-brain-lbl{margin-top:14px;font-weight:700;color:var(--blue);font-size:clamp(13px,1.8vw,16px)}
+  .wa-tags{position:absolute;inset:-30% -46%;pointer-events:none}
+  .wa-tag{position:absolute;background:#fff;border:1px solid var(--wline);color:var(--blue);font-size:clamp(9.5px,1.3vw,12px);
+      font-weight:700;border-radius:100px;padding:5px 12px;box-shadow:0 5px 14px rgba(40,89,168,.14);opacity:0}
+  .on .wa-tag{animation:waTagIn .5s forwards, waFloat 2.4s 1s ease-in-out infinite}
+  .wa-tag.t1{top:2%;left:6%;animation-delay:.7s,1.2s}
+  .wa-tag.t2{top:8%;right:2%;animation-delay:.9s,1.5s}
+  .wa-tag.t3{bottom:10%;left:0%;animation-delay:1.1s,1.3s}
+  .wa-tag.t4{bottom:2%;right:8%;animation-delay:1.3s,1.6s}
+  @keyframes waTagIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+  @keyframes waFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+  .wa-pline{stroke:var(--blue);stroke-width:2;stroke-dasharray:6 7;animation:waDash 1.2s linear infinite;opacity:.55}
+  @keyframes waDash{to{stroke-dashoffset:-26}}
+  .wa-pipe{display:flex;flex-direction:column;gap:0;align-items:center}
+  .wa-stage{display:flex;align-items:center;gap:14px;background:#fff;border:2px solid var(--wline);border-radius:14px;
+      padding:clamp(9px,1.6vh,14px) clamp(18px,3vw,30px);font-size:clamp(13px,2vw,18px);font-weight:700;color:var(--wmut);
+      box-shadow:0 6px 18px rgba(30,41,59,.06);opacity:.35;transform:scale(.96);transition:.4s}
+  .wa-stage .sq{width:15px;height:15px;border-radius:4px;flex:none}
+  .wa-stage.blue .sq{background:var(--blue)}
+  .wa-stage.green .sq{background:var(--green)}
+  .wa-stage.orange .sq{background:var(--worange)}
+  .wa-stage .chk{width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;
+      font-size:13px;font-weight:800;flex:none;opacity:0;transform:scale(.3)}
+  .wa-stage.lit{opacity:1;transform:scale(1);color:var(--ink);border-color:rgba(40,89,168,.4);box-shadow:0 10px 26px rgba(40,89,168,.14)}
+  .wa-stage.done .chk{animation:waChk .4s forwards}
+  @keyframes waChk{to{opacity:1;transform:scale(1)}}
+  .wa-connector{width:2px;height:clamp(14px,3vh,26px);background:repeating-linear-gradient(180deg,var(--blue) 0 4px,transparent 4px 8px);
+      position:relative;opacity:.5}
+  .wa-particle{position:absolute;left:-3px;width:8px;height:8px;border-radius:50%;background:var(--blue);
+      box-shadow:0 0 8px rgba(40,89,168,.6);animation:waDrop 1s linear infinite}
+  @keyframes waDrop{from{top:-8px;opacity:1}to{top:100%;opacity:.2}}
+  .wa-pipe-title{font-size:clamp(12px,1.6vw,15px);font-weight:700;letter-spacing:.14em;color:var(--wmut);margin-bottom:18px}
+  .wa-dash{position:relative;width:min(560px,86%);background:#fff;border:1px solid var(--wline);border-radius:18px;
+      padding:clamp(14px,2.4vh,24px);box-shadow:0 18px 44px rgba(40,89,168,.13)}
+  .wa-dash-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .wa-dash-top b{font-size:clamp(12px,1.7vw,15px);color:var(--ink)}
+  .wa-dash-top span{font-size:10.5px;font-weight:700;color:var(--green);background:#F0FDF4;border:1px solid #BBF7D0;border-radius:100px;padding:3px 10px}
+  .wa-kpis{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  .wa-kpi{position:relative;background:#F8FAFF;border:1px solid var(--wline);border-radius:12px;padding:clamp(8px,1.6vh,14px) 8px;text-align:center;z-index:1;opacity:0}
+  .on .wa-kpi{animation:waUp .5s forwards}
+  .on .wa-kpi:nth-child(2){animation-delay:.3s}
+  .on .wa-kpi:nth-child(3){animation-delay:.5s}
+  .on .wa-kpi:nth-child(4){animation-delay:.7s}
+  .on .wa-kpi:nth-child(5){animation-delay:.9s}
+  .wa-kv{font-size:clamp(16px,2.6vw,24px);font-weight:800;color:var(--blue)}
+  .wa-kv .up{color:var(--green);font-size:.7em}
+  .wa-kl{font-size:clamp(8.5px,1.2vw,11px);font-weight:600;color:var(--wmut);margin-top:3px;line-height:1.3}
+  .wa-net{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+  .wa-net line{stroke:var(--blue);stroke-width:1.5;stroke-dasharray:4 6;opacity:0}
+  .on .wa-net line{animation:waLineIn .6s 1.2s forwards, waDash 1.4s 1.2s linear infinite}
+  @keyframes waLineIn{to{opacity:.45}}
+  .wa-spark{height:clamp(28px,6vh,44px);margin-top:12px;width:100%}
+  .wa-spark path{fill:none;stroke:var(--green);stroke-width:2.5;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:400}
+  .on .wa-spark path{animation:waDrawL 1.6s .6s forwards ease-out}
+  @keyframes waDrawL{to{stroke-dashoffset:0}}
+  .wa-final-sub{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;margin-top:14px;font-size:clamp(10.5px,1.5vw,14px);font-weight:600;color:var(--blue)}
+  .wa-final-sub .sep{color:#B9CCE8}
+  .wa-tagline{margin-top:22px;font-size:clamp(15px,2.4vw,22px);font-weight:800;color:var(--ink)}
+  .wa-tagline em{font-style:normal;color:var(--green)}
+  .wa-prog{position:absolute;left:0;right:0;bottom:0;height:4px;background:#EDF2FA;z-index:9}
+  .wa-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2859A8,#22C55E)}
+
+  footer{border-top:1px solid var(--line);padding:36px 0;background:var(--bg-2)}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:13.5px;color:var(--muted)}
+  .foot a{color:var(--muted);text-decoration:none;margin-left:22px}
+  .foot a:hover{color:var(--txt)}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="#"><span class="brand-mark">W</span>Wise Paid Media</a>
+    <div class="nav-links">
+      <a href="#system">The System</a>
+      <a href="#results">Results</a>
+      <a href="#compare">Compare</a>
+      <a href="#team">Team</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a href="#book" class="btn btn-cta nav-cta">Book a Growth Session</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>AI-Powered Patient Acquisition System · Implant &amp; Full-Arch Dentistry</span>
+
+    <div>
+      <div class="ab-switch" id="abSwitch">
+        <button data-v="0" class="on">A</button><button data-v="1">B</button><button data-v="2">C</button><button data-v="3">D</button>
+        <span class="ab-note">A/B test variants — internal preview</span>
+      </div>
+    </div>
+
+    <h1 id="heroH">Generate More High-Value Dental Implant &amp; Full-Arch Cases</h1>
+    <p class="lead" id="heroS">The end-to-end AI-Powered dental growth system that attracts qualified implant patients, automates scheduling and follow-up, increases show rates, and tracks every dollar from first click to collected revenue.</p>
+
+    <a href="#book" class="btn btn-cta">Book Your Growth Strategy Session
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <p class="sub-note">Free · Includes marketing audit, implant opportunity analysis &amp; live system demo</p>
+
+    <div class="badges">
+      <span class="badge"><span>🏜️</span>Boutique agency · Scottsdale, Arizona</span>
+      <span class="badge"><span>🟦</span>Google Partner</span>
+      <span class="badge"><span>🟪</span>Meta Business Partner</span>
+      <span class="badge"><span>🔗</span>PMS Integrations</span>
+      <span class="badge"><span>🛡️</span>HIPAA Compliant</span>
+    </div>
+
+    <!-- VSL -->
+    <div class="video-shell">
+      <div class="video" id="vsl">
+        <div class="grid-lines"></div>
+        <div class="v-stage" id="vstage">
+          <div class="v-scene" id="vs1">
+            <div class="v-line l1">Your ads report <span class="v-bad">CLICKS.</span></div>
+            <div class="v-line l2">Your PMS reports <span class="vgrad">THE&nbsp;TRUTH.</span></div>
+          </div>
+          <div class="v-scene" id="vs2">
+            <div class="v-small l1">PRODUCTION GROWTH — ADS MATCHED TO YOUR PMS</div>
+            <div class="v-chartbox l2">
+              <svg viewBox="0 0 460 170" class="v-chart" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0" stop-color="#22D3EE"/><stop offset="1" stop-color="#B4F53C"/>
+                  </linearGradient>
+                  <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#B4F53C" stop-opacity=".28"/><stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g stroke="rgba(148,163,184,.15)" stroke-width="1">
+                  <line x1="0" y1="42" x2="460" y2="42"/><line x1="0" y1="84" x2="460" y2="84"/><line x1="0" y1="126" x2="460" y2="126"/>
+                </g>
+                <path id="growArea" d="M10,150 L75,138 L140,128 L205,108 L270,92 L335,62 L425,24 L425,168 L10,168 Z" fill="url(#areaGrad)" opacity="0"/>
+                <path id="growLine" d="M10,150 L75,138 L140,128 L205,108 L270,92 L335,62 L425,24" fill="none" stroke="url(#lineGrad)" stroke-width="4" stroke-linecap="round"/>
+                <circle id="growDot" cx="425" cy="24" r="7" fill="#B4F53C" opacity="0"/>
+              </svg>
+              <div class="v-chart-badge" id="growBadge">▲ <span id="growNum">0</span>% production growth</div>
+            </div>
+            <div class="v-foot l3">Sample trajectory — 6 months, illustrative</div>
+          </div>
+          <div class="v-scene" id="vs3">
+            <div class="v-small l1">COST PER SCHEDULED CONSULTATION</div>
+            <div class="v-huge down l2"><span class="v-downarrow">▼</span><span id="costNum">$312</span></div>
+            <div class="v-beforeafter l2">
+              <div class="v-ba"><span class="v-ba-lbl">Before</span><div class="v-ba-bar"><i class="ba-before"></i></div><span class="v-ba-val">$312</span></div>
+              <div class="v-ba"><span class="v-ba-lbl">With AI</span><div class="v-ba-bar"><i class="ba-after"></i></div><span class="v-ba-val lime-t">$148</span></div>
+            </div>
+            <div class="v-small l3">AI moves budget to campaigns that actually schedule — <b class="lime-t">−53% cost</b><span class="v-foot">*illustrative figures</span></div>
+          </div>
+          <div class="v-scene" id="vs4">
+            <div class="v-small l1">MORE PATIENTS SHOW. MORE PATIENTS SAY YES.</div>
+            <div class="v-rings l2">
+              <div class="v-ring">
+                <svg viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(148,163,184,.14)" stroke-width="10"/>
+                  <circle id="ringShow" cx="60" cy="60" r="50" fill="none" stroke="#22D3EE" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/>
+                </svg>
+                <div class="v-ring-num"><span id="showNum">58</span>%</div>
+                <div class="v-ring-lbl">Show-up rate<b class="lime-t">▲ +28 pts</b></div>
+              </div>
+              <div class="v-ring">
+                <svg viewBox="0 0 120 120">
+                  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(148,163,184,.14)" stroke-width="10"/>
+                  <circle id="ringClose" cx="60" cy="60" r="50" fill="none" stroke="#B4F53C" stroke-width="10" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" transform="rotate(-90 60 60)"/>
+                </svg>
+                <div class="v-ring-num"><span id="closeNum">41</span>%</div>
+                <div class="v-ring-lbl">Close rate<b class="lime-t">▲ +26 pts</b></div>
+              </div>
+            </div>
+            <div class="v-foot l3">Verified, nurtured patients show up — and accept treatment. Sample data.</div>
+          </div>
+          <div class="v-scene" id="vs5">
+            <div class="v-small l1">ONE CONNECTED SYSTEM</div>
+            <div class="v-pipe">
+              <span class="v-chip c1">🎯 Attract</span><span class="v-arr c2">→</span>
+              <span class="v-chip c3">🤖 Engage &amp; Book</span><span class="v-arr c4">→</span>
+              <span class="v-chip c5">🪑 Show &amp; Treat</span><span class="v-arr c6">→</span>
+              <span class="v-chip c7 lime">📈 Measure ROI</span>
+            </div>
+          </div>
+          <div class="v-scene" id="vs6">
+            <div class="v-line l1">Know your <span class="vgrad">true ROI</span><br>in 30 days.</div>
+            <a href="#book" class="v-btn-cta l2">Book My Growth Strategy Session</a>
+            <button class="v-replay l3" id="vreplay">↺ Replay</button>
+          </div>
+          <div class="v-progress"><i id="vbar"></i></div>
+          <button class="v-mute" id="vmute" title="Music on/off">🔊</button>
+        </div>
+        <div class="v-cover" id="vcover">
+          <div class="play">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg>
+          </div>
+          <div class="video-tag"><b>Watch: The AI patient acquisition system in action</b> · 40 sec</div>
+          <div class="video-live"><span style="width:7px;height:7px;border-radius:50%;background:#22D3EE;display:inline-block"></span> VSL</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. WHY MOST IMPLANT MARKETING FAILS ============ -->
+<section class="sec funnel-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Why Most Implant Marketing Fails</h2>
+      <p>Every implant case travels the same path. And at every hand-off, money quietly leaks out.</p>
+    </div>
+
+    <div class="funnel">
+      <div class="f-stage"><span class="fi">🖱️</span><b>Click</b></div><span class="f-arr">→</span>
+      <div class="f-stage"><span class="fi">📋</span><b>Lead</b></div><span class="f-arr">→</span>
+      <div class="f-stage"><span class="fi">📅</span><b>Appointment</b></div><span class="f-arr">→</span>
+      <div class="f-stage"><span class="fi">🩺</span><b>Consultation</b></div><span class="f-arr">→</span>
+      <div class="f-stage"><span class="fi">🦷</span><b>Treatment</b></div><span class="f-arr">→</span>
+      <div class="f-stage"><span class="fi">💵</span><b>Collection</b></div>
+    </div>
+    <div class="leak-drip">▾ &nbsp; ▾ &nbsp; ▾ &nbsp; ▾ &nbsp; ▾</div>
+
+    <div class="leaks">
+      <span class="leak">❌ Slow lead response</span>
+      <span class="leak">❌ Missed phone calls</span>
+      <span class="leak">❌ No follow-up</span>
+      <span class="leak">❌ No-shows</span>
+      <span class="leak">❌ No revenue tracking</span>
+    </div>
+
+    <p class="funnel-quote">Most agencies only focus on generating leads.<br><em>Unfortunately, that's only the first step.</em></p>
+  </div>
+</section>
+
+<!-- ============ 3. BELIEF SHIFT ============ -->
+<section class="sec belief">
+  <div class="wrap">
+    <h2>More Leads Won't Grow Your Implant Practice.</h2>
+    <div class="sysline">A better system will.</div>
+    <p>A patient doesn't become an implant case because they filled out a form.</p>
+    <p>They become a case because <b>every step afterward was executed properly</b> — the instant response, the follow-up, the booking, the reminder, the consultation.</p>
+    <div class="punch">This is where our AI-Powered Patient Acquisition System comes in.</div>
+  </div>
+</section>
+
+<!-- ============ 4. HOW OUR SYSTEM WORKS ============ -->
+<section class="sec os-band" id="system">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow"><span class="dot"></span>One Connected Operating System</span>
+      <h2>How Our System Works</h2>
+      <p>Not six vendors. Not six dashboards. One system that runs your entire patient journey — and every stage feeds the next.</p>
+    </div>
+
+    <!-- Wise Advertisement AI — looping product animation -->
+    <div class="wa" id="wa">
+      <div class="wa-scene" id="wa1">
+        <div class="wa-ai wa-fade">
+          <span class="ring"></span><span class="ring r2"></span>
+          <span class="core">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round">
+              <rect x="5" y="7" width="14" height="12" rx="3"/><circle cx="9.5" cy="12.5" r="1.3" fill="#fff" stroke="none"/>
+              <circle cx="14.5" cy="12.5" r="1.3" fill="#fff" stroke="none"/><path d="M9 16h6M12 7V4M8 4h8"/>
+            </svg>
+          </span>
+        </div>
+        <div class="wa-title wa-fade d1">Wise <span class="b">Advertisement AI</span></div>
+        <div class="wa-sub wa-fade d2">AI-Powered Patient Qualification &amp; Automation</div>
+      </div>
+      <div class="wa-scene" id="wa2">
+        <div class="wa-flowrow">
+          <div class="wa-leads">
+            <div class="wa-lead"><span class="em">👤</span> Web Form Lead</div>
+            <div class="wa-lead"><span class="em">📞</span> Phone Call Lead</div>
+            <div class="wa-lead"><span class="em">💬</span> Chat Lead</div>
+            <div class="wa-lead"><span class="em">📣</span> Meta Ad Lead</div>
+          </div>
+          <svg width="70" height="90" viewBox="0 0 70 90" style="flex:none">
+            <path class="wa-pline" d="M4,12 C40,12 40,45 66,45" fill="none"/>
+            <path class="wa-pline" d="M4,34 C36,34 36,45 66,45" fill="none"/>
+            <path class="wa-pline" d="M4,56 C36,56 36,45 66,45" fill="none"/>
+            <path class="wa-pline" d="M4,78 C40,78 40,45 66,45" fill="none"/>
+          </svg>
+          <div class="wa-brainbox">
+            <div class="wa-tags">
+              <span class="wa-tag t1">Intent</span>
+              <span class="wa-tag t2">Budget</span>
+              <span class="wa-tag t3">Readiness</span>
+              <span class="wa-tag t4">Source</span>
+            </div>
+            <div class="wa-brain">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round">
+                <path d="M9.5 4a3 3 0 0 0-3 3c-1.7.4-3 1.9-3 3.7 0 1.1.5 2.1 1.2 2.8-.2.5-.2 1-.2 1.5a3.5 3.5 0 0 0 3.5 3.5c.4 1 1.4 1.5 2.5 1.5 1.6 0 3-1.3 3-3V7a3 3 0 0 0-3-3z"/>
+                <path d="M14.5 4a3 3 0 0 1 3 3c1.7.4 3 1.9 3 3.7 0 1.1-.5 2.1-1.2 2.8.2.5.2 1 .2 1.5a3.5 3.5 0 0 1-3.5 3.5c-.4 1-1.4 1.5-2.5 1.5"/>
+              </svg>
+            </div>
+            <div class="wa-brain-lbl wa-fade d1">AI Qualification</div>
+          </div>
+        </div>
+      </div>
+      <div class="wa-scene" id="wa3">
+        <div class="wa-pipe-title wa-fade">QUALIFIED LEADS ENTER THE PIPELINE</div>
+        <div class="wa-pipe">
+          <div class="wa-stage blue" id="st1"><span class="sq"></span>Appointment Scheduled<span class="chk">✓</span></div>
+          <div class="wa-connector"><span class="wa-particle"></span></div>
+          <div class="wa-stage green" id="st2"><span class="sq"></span>Show Up<span class="chk">✓</span></div>
+          <div class="wa-connector"><span class="wa-particle" style="animation-delay:.4s"></span></div>
+          <div class="wa-stage orange" id="st3"><span class="sq"></span>Started Treatment<span class="chk">✓</span></div>
+        </div>
+      </div>
+      <div class="wa-scene" id="wa4">
+        <div class="wa-dash wa-fade">
+          <div class="wa-dash-top"><b>Practice Growth Dashboard</b><span>● LIVE</span></div>
+          <div class="wa-kpis">
+            <svg class="wa-net">
+              <line x1="12%" y1="50%" x2="38%" y2="50%"/>
+              <line x1="38%" y1="50%" x2="62%" y2="50%"/>
+              <line x1="62%" y1="50%" x2="88%" y2="50%"/>
+              <line x1="12%" y1="50%" x2="62%" y2="50%"/>
+              <line x1="38%" y1="50%" x2="88%" y2="50%"/>
+            </svg>
+            <div class="wa-kpi"><div class="wa-kv"><span id="k1">0</span>%<span class="up">▲</span></div><div class="wa-kl">Qualification Rate</div></div>
+            <div class="wa-kpi"><div class="wa-kv"><span id="k2">0</span>%<span class="up">▲</span></div><div class="wa-kl">Show-Up Rate</div></div>
+            <div class="wa-kpi"><div class="wa-kv"><span id="k3">0</span><span class="up">▲</span></div><div class="wa-kl">Started Treatment</div></div>
+            <div class="wa-kpi"><div class="wa-kv">$<span id="k4">0</span>k<span class="up">▲</span></div><div class="wa-kl">Revenue</div></div>
+          </div>
+          <svg class="wa-spark" viewBox="0 0 520 44" preserveAspectRatio="none">
+            <path d="M4,40 L70,36 L140,32 L210,26 L280,22 L350,15 L420,10 L516,4"/>
+          </svg>
+        </div>
+      </div>
+      <div class="wa-scene" id="wa5">
+        <div class="wa-title wa-fade" style="font-size:clamp(30px,5.2vw,52px)">Wise <span class="b">Advertisement AI</span></div>
+        <div class="wa-final-sub wa-fade d1">
+          <span>AI Qualification</span><span class="sep">•</span>
+          <span>Appointment Tracking</span><span class="sep">•</span>
+          <span>Show-Up Tracking</span><span class="sep">•</span>
+          <span>Treatment Conversion</span>
+        </div>
+        <div class="wa-tagline wa-fade d2">Turn More Leads Into <em>Patients</em></div>
+      </div>
+      <div class="wa-prog"><i id="waBar"></i></div>
+    </div>
+
+    <div class="os" id="osTimeline">
+      <div class="os-line"></div>
+
+      <div class="os-step">
+        <div class="os-node">🎯</div>
+        <div class="os-body">
+          <h3>ATTRACT</h3>
+          <p class="os-desc">We generate qualified implant opportunities through Google Ads, Meta, Social Media, and SEO.</p>
+          <div class="os-tools"><span class="os-tool">Google Ads</span><span class="os-tool">Meta</span><span class="os-tool">SEO</span><span class="os-tool">Social Media</span></div>
+          <span class="os-outcome">✓ Outcome: More qualified implant inquiries</span>
+        </div>
+      </div>
+
+      <div class="os-step">
+        <div class="os-node">💬</div>
+        <div class="os-body">
+          <h3>ENGAGE</h3>
+          <p class="os-desc">Whether the clinic is busy or closed, AI responds in seconds instead of hours — answering questions and qualifying patients.</p>
+          <div class="os-tools"><span class="os-tool">AI responds instantly</span><span class="os-tool">Answers questions</span><span class="os-tool">Qualifies patients</span></div>
+          <span class="os-outcome">✓ Outcome: Higher contact rates</span>
+        </div>
+      </div>
+
+      <div class="os-step">
+        <div class="os-node">📅</div>
+        <div class="os-body">
+          <h3>BOOK</h3>
+          <p class="os-desc">AI knows the openings in your calendar and books directly into your PMS schedule.</p>
+          <div class="os-tools"><span class="os-tool">Books appointments</span><span class="os-tool">Writes to PMS</span><span class="os-tool">Smart scheduling</span></div>
+          <span class="os-outcome">✓ Outcome: More consultations</span>
+        </div>
+      </div>
+
+      <div class="os-step">
+        <div class="os-node">🪑</div>
+        <div class="os-body">
+          <h3>SHOW</h3>
+          <p class="os-desc">Automated reminders, personalized communication, the doctor's avatar, and smile simulation increase attendance.</p>
+          <div class="os-tools"><span class="os-tool">Reminders</span><span class="os-tool">Smile simulation</span><span class="os-tool">Doctor avatar</span><span class="os-tool">Success stories</span></div>
+          <span class="os-outcome">✓ Outcome: Higher show rate</span>
+        </div>
+      </div>
+
+      <div class="os-step">
+        <div class="os-node">🦷</div>
+        <div class="os-body">
+          <h3>TREAT</h3>
+          <p class="os-desc">Using our system, your team can generate the patient's insurance eligibility in seconds.</p>
+          <div class="os-tools"><span class="os-tool">Insurance eligibility</span></div>
+          <span class="os-outcome">✓ Outcome: Saves time &amp; eliminates manual work</span>
+        </div>
+      </div>
+
+      <div class="os-step">
+        <div class="os-node">📈</div>
+        <div class="os-body">
+          <h3>MEASURE</h3>
+          <p class="os-desc">Our system calculates Return on Ad Spend by automatically reading the patient ledger in your PMS.</p>
+          <div class="os-tools"><span class="os-tool">PMS integration</span><span class="os-tool">Collections</span><span class="os-tool">ROAS</span><span class="os-tool">ROI Dashboard</span></div>
+          <span class="os-outcome">✓ Outcome: Confident marketing decisions</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Patient journey strip -->
+    <div class="journey">
+      <h3>The Full Patient Journey — <span class="grad-text">Handled End to End</span></h3>
+      <div class="j-row">
+        <div class="j-step"><span class="ji">🔍</span><b>Patient searches Google or Meta</b><span>Google/Meta Ads &amp; SEO</span></div>
+        <div class="j-step"><span class="ji">👆</span><b>Sees &amp; clicks your ad</b><span>Google/Meta Ads &amp; SEO</span></div>
+        <div class="j-step"><span class="ji">⚡</span><b>AI responds in 30 seconds</b><span>AI chat &amp; voice</span></div>
+        <div class="j-step"><span class="ji">📅</span><b>Appointment booked into PMS</b><span>Smart scheduling</span></div>
+        <div class="j-step"><span class="ji">💌</span><b>Personalized follow-up</b><span>Doctor avatar, smile simulation &amp; reminders</span></div>
+        <div class="j-step"><span class="ji">🩺</span><b>Consultation attended</b><span>Insurance eligibility</span></div>
+        <div class="j-step"><span class="ji">🦷</span><b>Treatment accepted</b><span>Insurance eligibility</span></div>
+        <div class="j-step"><span class="ji">💵</span><b>Revenue tracked</b><span>PMS integration &amp; ROAS reporting</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. RESULTS ============ -->
+<section class="sec" id="results">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Results From Real Practices</h2>
+      <p>Dentists don't want marketing. They want production.</p>
+    </div>
+
+    <div class="quote-grid">
+      <div class="card quote">
+        <div class="stars">★★★★★</div>
+        <p>"[Dr. Foroughi's testimonial — insert collected quote here. Focus on production growth, response speed, or ROI visibility.]"</p>
+        <div class="who"><div class="av"></div><div><b>Dr. Foroughi</b><span>Implant Dentistry · quote to be inserted</span></div></div>
+      </div>
+      <div class="card quote">
+        <div class="stars">★★★★★</div>
+        <p>"[Dr. Whiting's testimonial — insert collected quote here. Focus on show rates, front-desk time saved, or case volume.]"</p>
+        <div class="who"><div class="av"></div><div><b>Dr. Whiting</b><span>Dental Practice · quote to be inserted</span></div></div>
+      </div>
+    </div>
+
+    <div class="card case">
+      <div class="case-l">
+        <span class="cs-tag">Case Study #1</span>
+        <h3>Practice #1 — Implant &amp; Full-Arch Focus</h3>
+        <div class="cs-row"><b>Practice</b><span>[Practice type, location, chairs — anonymized or named with permission]</span></div>
+        <div class="cs-row"><b>Problem</b><span>[e.g., High ad spend, slow lead response, no visibility into which campaigns produced cases]</span></div>
+        <div class="cs-row"><b>Solution</b><span>[e.g., Full system install: ads + AI engagement + PMS-integrated booking + ROI dashboard]</span></div>
+        <div class="cs-row"><b>Result</b><span>[e.g., More consultations, higher show rate, tracked collections per campaign]</span></div>
+        <p class="cs-quote">"[Doctor's quote about working with us.]" — [Doctor name]</p>
+      </div>
+      <div class="case-r">
+        <div class="cs-nums">
+          <div class="cs-num"><div class="v">184</div><div class="k">Qualified leads generated</div></div>
+          <div class="cs-num"><div class="v">92</div><div class="k">Consultations booked</div></div>
+          <div class="cs-num"><div class="v">86%</div><div class="k">Show rate</div></div>
+          <div class="cs-num"><div class="v">5.1×</div><div class="k">ROAS (collections-based)</div></div>
+        </div>
+        <div class="cs-chart">
+          <div class="t">BEFORE / AFTER — MONTHLY IMPLANT CONSULTS</div>
+          <div class="cs-bar"><span>Before</span><div class="cs-track"><div class="cs-fill" style="width:34%;background:#C3CFDD"></div></div><span>11/mo</span></div>
+          <div class="cs-bar"><span>After</span><div class="cs-track"><div class="cs-fill" style="width:88%;background:linear-gradient(90deg,#06B6D4,#0E7490)"></div></div><span>31/mo</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sample-note">Case-study numbers are illustrative placeholders — replace with dashboard-verified figures per practice.</div>
+  </div>
+</section>
+
+<!-- ============ 6. WHY WE ARE DIFFERENT ============ -->
+<section class="sec funnel-band" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Why We Are Different</h2>
+      <p>Agencies stop at leads. Lead companies stop at contacts. We run the entire journey.</p>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp">
+        <thead>
+          <tr><th></th><th>Traditional Agency</th><th>Lead Company</th><th class="ours">Our AI Growth System</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Paid advertisement</td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td class="ours"><span class="yes">✓</span></td></tr>
+          <tr><td>SEO</td><td><span class="yes">✓</span></td><td><span class="no">✕</span></td><td class="ours"><span class="yes">✓</span></td></tr>
+          <tr><td>Lead follow-up</td><td><span class="no">✕</span></td><td><span class="yes">✓</span></td><td class="ours"><span class="yes">✓</span></td></tr>
+          <tr><td>CRM</td><td><span class="no">✕</span></td><td><span class="yes">✓</span></td><td class="ours"><span class="yes">✓</span></td></tr>
+          <tr><td>AI scheduling</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td class="ours"><span class="yes">✓</span></td></tr>
+          <tr><td>Voice AI</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td class="ours"><span class="yes">✓</span></td></tr>
+          <tr><td>PMS integration</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td class="ours"><span class="yes">✓</span></td></tr>
+          <tr><td>Call summaries</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td class="ours"><span class="yes">✓</span></td></tr>
+          <tr><td>Revenue tracking</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td class="ours"><span class="yes">✓</span></td></tr>
+          <tr><td>Insurance eligibility</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td class="ours"><span class="yes">✓</span></td></tr>
+          <tr><td>Doctor avatar</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td class="ours"><span class="yes">✓</span></td></tr>
+          <tr><td>Smile simulation</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td class="ours"><span class="yes">✓</span></td></tr>
+          <tr><td>Front desk tasks</td><td><span class="no">✕</span></td><td><span class="no">✕</span></td><td class="ours"><span class="yes">✓</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. RIGHT FOR YOUR PRACTICE? ============ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Still Wondering If This Is Right For Your Practice?</h2>
+    </div>
+    <div class="fit-grid">
+      <div class="card fit good">
+        <h3>✅ This is built for you if…</h3>
+        <ul>
+          <li><span class="mk">✓</span>You place implants or full-arch cases (or want to grow that side of your practice)</li>
+          <li><span class="mk">✓</span>You suspect leads are slipping away because nobody responds fast enough</li>
+          <li><span class="mk">✓</span>You want marketing measured in collected revenue, not clicks</li>
+          <li><span class="mk">✓</span>Your front desk is stretched thin chasing calls and follow-ups</li>
+          <li><span class="mk">✓</span>You use a practice management system (Dentrix, Eaglesoft, Open Dental &amp; more)</li>
+        </ul>
+      </div>
+      <div class="card fit badfit">
+        <h3>🚫 It's probably not a fit if…</h3>
+        <ul>
+          <li><span class="mk">✕</span>You're looking for the cheapest possible lead vendor</li>
+          <li><span class="mk">✕</span>You have no capacity to take on new implant consultations</li>
+          <li><span class="mk">✕</span>You want a one-month experiment, not a growth system</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. TEAM ============ -->
+<section class="sec funnel-band" id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Meet Your Team</h2>
+      <p>A boutique team in Scottsdale, Arizona — you'll know everyone working on your practice by name.</p>
+    </div>
+    <div class="team-grid">
+      <div class="card tm">
+        <div class="ph">👤</div>
+        <b>[Founder Name]</b>
+        <div class="role">Founder &amp; Growth Strategist</div>
+        <p>[Your bio: background, years in dental marketing, why you built the system, one personal line.]</p>
+      </div>
+      <div class="card tm">
+        <div class="ph">👤</div>
+        <b>[Team Member]</b>
+        <div class="role">[Role — e.g., Head of Paid Media]</div>
+        <p>[Short bio: specialty, certifications (Google/Meta), notable results.]</p>
+      </div>
+      <div class="card tm">
+        <div class="ph">👤</div>
+        <b>[Team Member]</b>
+        <div class="role">[Role — e.g., AI &amp; Integrations Lead]</div>
+        <p>[Short bio: PMS integrations, AI systems, HIPAA compliance experience.]</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. WHAT HAPPENS NEXT ============ -->
+<section class="sec next-band">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Exactly What Happens Next</h2>
+      <p>If you're a dentist, practice director, or manager — book a Growth Strategy Session. Here's everything you'll walk away with:</p>
+    </div>
+    <div class="next-grid">
+      <div class="nx"><div class="ni">🔎</div><div><b>Marketing audit</b><span>Where your current spend is working — and where it's leaking.</span></div></div>
+      <div class="nx"><div class="ni">🦷</div><div><b>Implant opportunity analysis</b><span>How many high-value cases your market can realistically produce.</span></div></div>
+      <div class="nx"><div class="ni">🥊</div><div><b>Competitor review</b><span>Who's winning implant patients in your area, and how.</span></div></div>
+      <div class="nx"><div class="ni">🗺️</div><div><b>Patient journey analysis</b><span>Every hand-off from click to collection, mapped for your practice.</span></div></div>
+      <div class="nx"><div class="ni">📈</div><div><b>Growth roadmap</b><span>A prioritized plan — whether you work with us or not.</span></div></div>
+      <div class="nx"><div class="ni">🖥️</div><div><b>Live system demo</b><span>See the AI-powered Dental Growth System working in real time.</span></div></div>
+    </div>
+    <div style="text-align:center">
+      <a href="#book" class="btn btn-cta">Book My Growth Strategy Session</a>
+      <p class="sub-note">This session is designed to bring significant value to you — even if we never work together.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. FAQ ============ -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Still Have Questions? We've Probably Heard Them Before.</h2>
+    </div>
+    <div class="faq">
+      <p class="faq-lead">If you've been burned by a marketing agency before, read this first.</p>
+
+      <details class="qa"><summary>We've worked with marketing agencies before, and they all promised more leads.</summary><div class="a">You're not alone. The biggest reason dental practices leave agencies isn't because they didn't get reports — it's because they couldn't connect marketing to actual production. We go beyond generating leads by helping practices respond faster, automate follow-up, improve consultation show rates, and track every dollar from first click to collected revenue.</div></details>
+
+      <details class="qa"><summary>We already have a marketing agency.</summary><div class="a">Many of our clients came to us while working with another agency. In some cases we complement their existing marketing, and in others we replace it. Our focus isn't simply running campaigns — it's optimizing the entire patient journey so more qualified implant opportunities become completed treatment.</div></details>
+
+      <details class="qa"><summary>We already have a CRM.</summary><div class="a">That's perfectly fine. Our system integrates with many existing CRMs and practice management systems. If your current CRM is working well, we build around it. If it isn't, we'll recommend only the changes that improve your workflow.</div></details>
+
+      <details class="qa"><summary>We don't want AI replacing our front desk.</summary><div class="a">Neither do we. AI is designed to handle repetitive tasks — responding instantly, answering common questions, scheduling appointments, and following up consistently. Your front desk stays focused on patients who need personal attention instead of spending hours chasing missed calls and unanswered leads.</div></details>
+
+      <details class="qa"><summary>We tried Google Ads before and it didn't work.</summary><div class="a">Google Ads is only one piece of the process. Many campaigns fail because practices respond too slowly, don't follow up consistently, or can't measure which patients actually became treatment. We optimize every stage after the click, not just the ad itself.</div></details>
+
+      <details class="qa"><summary>Facebook leads are low quality.</summary><div class="a">Lead quality depends on more than the ad. We qualify patients, respond within seconds, automate follow-up, and guide them toward scheduling. Combined with the right targeting and messaging, that produces better-quality consultations than relying on forms alone.</div></details>
+
+      <details class="qa"><summary>How do we know the marketing is actually working?</summary><div class="a">We connect your marketing with your practice management system so you can see more than clicks and impressions. You'll know how many consultations were scheduled, how many patients started treatment, and how much revenue was generated from each campaign.</div></details>
+
+      <details class="qa"><summary>How long before we see results?</summary><div class="a">Paid advertising can begin generating qualified opportunities shortly after campaigns go live. SEO takes longer but builds long-term visibility. Because we combine both strategies, you benefit from immediate opportunities while strengthening your long-term patient pipeline.</div></details>
+
+      <details class="qa"><summary>Will this create more work for my team?</summary><div class="a">The goal is the opposite. AI handles routine conversations, appointment scheduling, reminders, follow-up, and call summaries so your team spends less time on repetitive administrative tasks and more time caring for patients.</div></details>
+
+      <details class="qa"><summary>What if our practice management software isn't compatible?</summary><div class="a">We work with many leading dental practice management systems and continuously expand our integrations. During your strategy session, we'll review your existing software and recommend the best integration approach for your practice.</div></details>
+
+      <details class="qa"><summary>Is this only for large implant centers?</summary><div class="a">No. Whether you're an established implant center or a general dentist looking to grow your implant services, our system is designed to attract qualified patients and help convert more opportunities into treatment.</div></details>
+
+      <details class="qa"><summary>How is this different from other dental marketing agencies?</summary><div class="a">Most agencies stop after generating leads. Our platform helps manage the entire patient journey — from attracting qualified implant patients to scheduling, follow-up, improving show rates, supporting your front desk, and measuring ROI using real patient revenue. That end-to-end approach is what makes the difference.</div></details>
+
+      <details class="qa"><summary>How much involvement is required from our team?</summary><div class="a">We'll need your input during onboarding so we understand your goals, services, and workflows. After that, our team handles the day-to-day execution while your staff focuses on patient care. You'll receive clear reporting and regular strategy reviews without having to manage multiple vendors or systems.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. FINAL CTA ============ -->
+<section class="final" id="book">
+  <div class="wrap">
+    <span class="eyebrow"><span class="dot"></span>Free Growth Strategy Session</span>
+    <h2>Stop Buying Leads.<br>Start Running a <span class="grad-text">Patient Acquisition System.</span></h2>
+    <p>Book your Growth Strategy Session — marketing audit, implant opportunity analysis, competitor review, patient journey analysis, growth roadmap, and a live demo. All included.</p>
+    <a href="#" class="btn btn-cta" style="font-size:18px;padding:19px 40px">Book My Growth Strategy Session
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <p class="sub-note">Boutique agency · Scottsdale, Arizona · Google Partner · Meta Business Partner · HIPAA compliant</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 Wise Paid Media · AI-Powered Patient Acquisition for Implant Dentistry · Scottsdale, AZ</span>
+    <span><a href="#">Privacy</a><a href="#">Terms</a><a href="#">HIPAA Statement</a><a href="#">Contact</a></span>
+  </div>
+</footer>
+
+<script>
+/* ---------- Hero A/B variants ---------- */
+(function(){
+  var V=[
+    {h:"Generate More High-Value Dental Implant & Full-Arch Cases",
+     s:"The end-to-end AI-Powered dental growth system that attracts qualified implant patients, automates scheduling and follow-up, increases show rates, and tracks every dollar from first click to collected revenue."},
+    {h:"Stop Losing High-Value Implant Patients Before They Ever Sit in Your Chair",
+     s:"Our AI-powered Dental Growth System manages the entire patient journey, from attracting qualified implant patients and automating follow-ups to increasing consultation show rates and tracking every dollar back to the revenue collected."},
+    {h:"Your Next Full-Arch Case Isn't Missing. It's Falling Through the Cracks.",
+     s:"Every missed call, delayed response, forgotten follow-up, or no-show costs thousands in lost production. Our AI-powered Dental Growth System captures, nurtures, books, and tracks every implant opportunity so more qualified patients start treatment."},
+    {h:"Generate More Qualified Implant Patients, Not Just More Leads",
+     s:"The end-to-end AI-Powered dental growth system that attracts qualified implant patients, automates scheduling and follow-up, increases show rates, and tracks every dollar from first click to collected revenue."}
+  ];
+  var H=document.getElementById('heroH'),S=document.getElementById('heroS'),
+      btns=document.querySelectorAll('#abSwitch button');
+  function setV(i){
+    H.textContent=V[i].h;S.textContent=V[i].s;
+    btns.forEach(function(b,j){b.classList.toggle('on',j===i)});
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){setV(+b.dataset.v)})});
+  var q=new URLSearchParams(location.search).get('v');
+  if(q&&V[q-1])setV(q-1);
+})();
+
+/* ---------- Wise Advertisement AI promo loop (12s) ---------- */
+(function(){
+  var scenes=['wa1','wa2','wa3','wa4','wa5'],
+      durs=[2000,2000,3000,3000,2000],
+      total=durs.reduce(function(a,b){return a+b},0),
+      bar=document.getElementById('waBar'),
+      timers=[];
+  function counter(id,to,ms,delay){
+    timers.push(setTimeout(function(){
+      var el=document.getElementById(id),t0=null;
+      function step(t){
+        if(!t0)t0=t;
+        var p=Math.min((t-t0)/ms,1),e=1-Math.pow(1-p,3);
+        el.textContent=Math.round(to*e);
+        if(p<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    },delay));
+  }
+  function cycle(){
+    timers.forEach(clearTimeout);timers=[];
+    scenes.forEach(function(s){document.getElementById(s).classList.remove('on');});
+    ['st1','st2','st3'].forEach(function(s){document.getElementById(s).classList.remove('lit','done');});
+    ['k1','k2','k3','k4'].forEach(function(k){document.getElementById(k).textContent='0';});
+    bar.style.transition='none';bar.style.width='0';
+    requestAnimationFrame(function(){requestAnimationFrame(function(){
+      bar.style.transition='width '+total+'ms linear';bar.style.width='100%';
+    });});
+    var t=0;
+    scenes.forEach(function(id,i){
+      timers.push(setTimeout(function(){
+        scenes.forEach(function(s){document.getElementById(s).classList.remove('on');});
+        document.getElementById(id).classList.add('on');
+        if(id==='wa3'){
+          [['st1',300],['st2',1050],['st3',1800]].forEach(function(x){
+            timers.push(setTimeout(function(){document.getElementById(x[0]).classList.add('lit');},x[1]));
+            timers.push(setTimeout(function(){document.getElementById(x[0]).classList.add('done');},x[1]+450));
+          });
+        }
+        if(id==='wa4'){
+          counter('k1',87,1400,400);
+          counter('k2',86,1400,600);
+          counter('k3',31,1400,800);
+          counter('k4',148,1400,1000);
+        }
+      },t));
+      t+=durs[i];
+    });
+    timers.push(setTimeout(cycle,total));
+  }
+  cycle();
+})();
+
+/* ---------- OS timeline scroll animation ---------- */
+(function(){
+  var os=document.getElementById('osTimeline'),
+      steps=os.querySelectorAll('.os-step');
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(e.isIntersecting){
+        if(e.target===os)os.classList.add('lit');
+        else e.target.classList.add('lit');
+        io.unobserve(e.target);
+      }
+    });
+  },{threshold:.25});
+  io.observe(os);
+  steps.forEach(function(s){io.observe(s)});
+})();
+
+/* ---------- VSL engine + music ---------- */
+(function(){
+  var cover=document.getElementById('vcover'),
+      bar=document.getElementById('vbar'),
+      muteBtn=document.getElementById('vmute'),
+      scenes=['vs1','vs2','vs3','vs4','vs5','vs6'],
+      durs=[3800,6400,6400,6800,5400,0],
+      timers=[];
+
+  function counter(id,from,to,ms,fmt){
+    var el=document.getElementById(id),t0=null;
+    function step(t){
+      if(!t0)t0=t;
+      var p=Math.min((t-t0)/ms,1),e=1-Math.pow(1-p,3);
+      el.textContent=fmt(from+(to-from)*e);
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  function ring(id,fromPct,toPct,ms){
+    var el=document.getElementById(id),C=314,t0=null;
+    function step(t){
+      if(!t0)t0=t;
+      var p=Math.min((t-t0)/ms,1),e=1-Math.pow(1-p,3),
+          pct=fromPct+(toPct-fromPct)*e;
+      el.style.strokeDashoffset=C-(C*pct/100);
+      if(p<1)requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var actx=null,master=null,musicOn=true,seqTimer=null,noiseBuf=null;
+  function initAudio(){
+    if(actx)return;
+    actx=new (window.AudioContext||window.webkitAudioContext)();
+    master=actx.createGain();master.gain.value=.35;master.connect(actx.destination);
+  }
+  function env(g,t,a,d,peak){
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(peak,t+a);
+    g.gain.exponentialRampToValueAtTime(.001,t+a+d);
+  }
+  function kick(t){
+    var o=actx.createOscillator(),g=actx.createGain();
+    o.frequency.setValueAtTime(160,t);o.frequency.exponentialRampToValueAtTime(45,t+.14);
+    env(g,t,.004,.22,1);o.connect(g);g.connect(master);o.start(t);o.stop(t+.3);
+  }
+  function hat(t,open){
+    if(!noiseBuf){
+      noiseBuf=actx.createBuffer(1,actx.sampleRate*.2,actx.sampleRate);
+      var d=noiseBuf.getChannelData(0);
+      for(var i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    }
+    var s=actx.createBufferSource(),g=actx.createGain(),f=actx.createBiquadFilter();
+    s.buffer=noiseBuf;f.type='highpass';f.frequency.value=7000;
+    env(g,t,.002,open?.14:.05,open?.35:.22);
+    s.connect(f);f.connect(g);g.connect(master);s.start(t);s.stop(t+.2);
+  }
+  function bassN(t,f0){
+    var o=actx.createOscillator(),g=actx.createGain(),fl=actx.createBiquadFilter();
+    o.type='sawtooth';o.frequency.value=f0;
+    fl.type='lowpass';fl.frequency.setValueAtTime(900,t);fl.frequency.exponentialRampToValueAtTime(200,t+.2);
+    env(g,t,.006,.2,.5);
+    o.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+.25);
+  }
+  function pluck(t,f0){
+    var o=actx.createOscillator(),g=actx.createGain(),fl=actx.createBiquadFilter();
+    o.type='square';o.frequency.value=f0;
+    fl.type='lowpass';fl.frequency.value=2600;
+    env(g,t,.004,.16,.16);
+    o.connect(fl);fl.connect(g);g.connect(master);o.start(t);o.stop(t+.2);
+  }
+  var A2=110,C3=130.81,D3=146.83,E3=164.81,G3=196,
+      bassSeq=[A2,0,A2,A2,0,A2,G3/2,0, A2,0,A2,A2,0,C3,D3,E3],
+      leadSeq=[0,E3*2,0,A2*4,0,G3*2,0,E3*2, 0,C3*2,D3*2,0,E3*2,0,G3*2,A2*4];
+  function startMusic(){
+    initAudio();
+    if(actx.state==='suspended')actx.resume();
+    stopMusic();
+    var bpm=132,eighth=60/bpm/2,step=0,next=actx.currentTime+.05;
+    seqTimer=setInterval(function(){
+      while(next<actx.currentTime+.12){
+        var s=step%16;
+        if(s%4===0)kick(next);
+        hat(next,s%4===2);
+        if(bassSeq[s])bassN(next,bassSeq[s]);
+        if(leadSeq[s])pluck(next,leadSeq[s]);
+        next+=eighth;step++;
+      }
+    },25);
+    master.gain.setValueAtTime(musicOn?.35:0,actx.currentTime);
+  }
+  function stopMusic(){if(seqTimer){clearInterval(seqTimer);seqTimer=null;}}
+  function fadeMusic(ms){
+    if(!actx)return;
+    master.gain.setValueAtTime(master.gain.value,actx.currentTime);
+    master.gain.linearRampToValueAtTime(0,actx.currentTime+ms/1000);
+    setTimeout(stopMusic,ms);
+  }
+  muteBtn.addEventListener('click',function(e){
+    e.stopPropagation();
+    musicOn=!musicOn;
+    muteBtn.textContent=musicOn?'🔊':'🔇';
+    if(actx)master.gain.setValueAtTime(musicOn?.35:0,actx.currentTime);
+  });
+
+  function clearAll(){
+    timers.forEach(clearTimeout);timers=[];
+    scenes.forEach(function(s){document.getElementById(s).classList.remove('on');});
+    bar.style.transition='none';bar.style.width='0';
+  }
+  function play(){
+    clearAll();
+    muteBtn.classList.add('show');
+    startMusic();
+    var total=durs.reduce(function(a,b){return a+b},0)+3000;
+    requestAnimationFrame(function(){
+      bar.style.transition='width '+total+'ms linear';
+      bar.style.width='100%';
+    });
+    var t=0;
+    scenes.forEach(function(id,i){
+      timers.push(setTimeout(function(){
+        scenes.forEach(function(s){document.getElementById(s).classList.remove('on');});
+        document.getElementById(id).classList.add('on');
+        if(id==='vs2')timers.push(setTimeout(function(){
+          counter('growNum',0,127,1600,function(v){return Math.round(v)});
+        },2800));
+        if(id==='vs3')timers.push(setTimeout(function(){
+          counter('costNum',312,148,1800,function(v){return '$'+Math.round(v)});
+        },700));
+        if(id==='vs4')timers.push(setTimeout(function(){
+          counter('showNum',58,86,1600,function(v){return Math.round(v)});
+          counter('closeNum',41,67,1600,function(v){return Math.round(v)});
+          ring('ringShow',58,86,1600);
+          ring('ringClose',41,67,1600);
+        },700));
+        if(id==='vs6')fadeMusic(2500);
+      },t));
+      t+=durs[i];
+    });
+  }
+  cover.addEventListener('click',function(){
+    cover.classList.add('off');
+    play();
+  });
+  document.getElementById('vreplay').addEventListener('click',function(e){
+    e.stopPropagation();
+    play();
+  });
+})();
+</script>
+</body>
+</html>
