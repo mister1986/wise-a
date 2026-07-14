@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Token Meter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0F1417;
+    --panel: #171D21;
+    --panel-2: #1D2529;
+    --border: #2A3338;
+    --text: #E7EEF1;
+    --muted: #8A97A0;
+    --teal: #4FD1C5;
+    --green: #9FD356;
+    --amber: #FF7A45;
+    --red: #FF5D5D;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif; padding:28px 20px 60px;
+  }
+  .wrap{max-width:1060px;margin:0 auto;}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.14em;
+    text-transform:uppercase; color:var(--teal); margin-bottom:8px;
+  }
+  h1{
+    font-family:'Space Grotesk', sans-serif; font-size:30px; font-weight:700;
+    margin:0 0 6px; letter-spacing:-0.01em;
+  }
+  .tagline{color:var(--muted); font-size:14.5px; max-width:66ch; line-height:1.5; margin-bottom:26px;}
+
+  .grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:16px;}
+  @media (max-width:820px){ .grid{grid-template-columns:1fr;} }
+
+  .panel{background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:20px;}
+  .panel-label{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--muted); margin-bottom:12px;
+  }
+
+  textarea{
+    width:100%; min-height:150px; background:var(--panel-2); border:1px solid var(--border);
+    border-radius:8px; color:var(--text); font-family:'IBM Plex Sans', sans-serif;
+    font-size:14.5px; line-height:1.55; padding:14px; resize:vertical;
+  }
+  textarea:focus{outline:2px solid var(--teal); outline-offset:1px;}
+
+  .provider-group{margin-top:16px;}
+  .provider-title{font-size:11px; font-family:'IBM Plex Mono', monospace; color:var(--muted); margin:14px 0 8px; letter-spacing:0.06em;}
+  .pill-row{display:flex; flex-wrap:wrap; gap:8px;}
+  .pill{
+    border:1px solid var(--border); background:var(--panel-2); color:var(--text);
+    font-size:13px; font-family:'IBM Plex Sans', sans-serif; padding:7px 12px;
+    border-radius:999px; cursor:pointer; transition:border-color .15s, background .15s;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  .pill:hover{border-color:var(--teal);}
+  .pill.active{background:var(--teal); color:#0B1213; border-color:var(--teal); font-weight:600;}
+  .badge-icon{font-size:11px; opacity:0.85;}
+
+  .asset-box{margin-top:18px; background:var(--panel-2); border:1px solid var(--border); border-radius:8px; padding:14px 16px;}
+  .asset-box-title{font-size:11px; font-family:'IBM Plex Mono', monospace; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); margin-bottom:10px;}
+
+  .asset-row{display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid var(--border); flex-wrap:wrap;}
+  .asset-row:last-of-type{border-bottom:none;}
+  .asset-type-badge{
+    font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:0.05em;
+    color:var(--teal); background:rgba(79,209,197,0.12); border:1px solid var(--teal);
+    padding:3px 8px; border-radius:999px; flex-shrink:0; width:58px; text-align:center;
+  }
+  .asset-note{flex:1 1 160px; font-size:12.5px; color:var(--muted); min-width:120px;}
+  .asset-qty{display:flex; align-items:center; gap:5px; font-size:12px; color:var(--muted); flex-shrink:0;}
+  .asset-qty input{
+    width:52px; background:var(--bg); border:1px solid var(--border); border-radius:5px;
+    color:var(--text); font-family:'IBM Plex Mono', monospace; font-size:12.5px; padding:3px 6px;
+  }
+  .asset-tokens{width:100px; text-align:right; font-family:'IBM Plex Mono', monospace; color:var(--muted); font-size:11.5px; flex-shrink:0;}
+  .asset-cost{width:78px; text-align:right; font-family:'IBM Plex Mono', monospace; color:var(--text); font-size:12.5px; font-weight:600; flex-shrink:0;}
+  .asset-total-row{
+    display:flex; justify-content:space-between; margin-top:10px; padding-top:10px;
+    border-top:1px solid var(--border); font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:600;
+  }
+  .capability-warn{
+    margin-top:10px; font-size:12px; color:var(--amber);
+    background:rgba(255,122,69,0.08); border:1px solid var(--amber);
+    border-radius:6px; padding:8px 10px; line-height:1.5;
+  }
+
+  .gauge-wrap{display:flex; flex-direction:column; align-items:center;}
+  .gauge-caption{font-size:12px; color:var(--muted); margin-top:6px; text-align:center; line-height:1.4;}
+
+  .odometer{display:flex; justify-content:center; gap:4px; margin:14px 0 4px;}
+  .digit{
+    background:var(--panel-2); border:1px solid var(--border); border-radius:5px; width:26px; height:36px;
+    display:flex; align-items:center; justify-content:center; font-family:'IBM Plex Mono', monospace;
+    font-size:19px; font-weight:600; color:var(--teal);
+  }
+  .odometer-label{text-align:center; font-size:11px; color:var(--muted); font-family:'IBM Plex Mono', monospace; letter-spacing:0.08em; text-transform:uppercase;}
+
+  .cost-figure{text-align:center; margin-top:18px;}
+  .cost-figure .amount{font-family:'Space Grotesk', sans-serif; font-size:34px; font-weight:700;}
+  .cost-figure .per-call{font-size:12px; color:var(--muted); margin-top:2px;}
+
+  .breakdown{
+    display:flex; flex-direction:column; gap:6px; margin-top:16px;
+    font-size:12.5px; font-family:'IBM Plex Mono', monospace; color:var(--muted);
+    border-top:1px solid var(--border); padding-top:12px;
+  }
+  .breakdown-row{display:flex; justify-content:space-between;}
+  .breakdown b{color:var(--text); font-weight:600;}
+
+  .compare-row{display:flex; align-items:center; gap:10px; margin-bottom:9px; font-size:12.5px;}
+  .compare-name{width:180px; flex-shrink:0; color:var(--muted); font-family:'IBM Plex Mono', monospace; font-size:11.5px; display:flex; align-items:center; gap:5px;}
+  .compare-name.active{color:var(--text); font-weight:600;}
+  .compare-bar-bg{flex:1; height:8px; background:var(--panel-2); border-radius:4px; overflow:hidden;}
+  .compare-bar{height:100%; border-radius:4px;}
+  .compare-cost{width:70px; text-align:right; font-family:'IBM Plex Mono', monospace; color:var(--muted); flex-shrink:0;}
+  .compare-cost.active{color:var(--text);}
+
+  .footnote{margin-top:26px; font-size:11.5px; color:var(--muted); line-height:1.6; border-top:1px solid var(--border); padding-top:14px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">Token Meter</div>
+  <h1>See what a prompt actually costs</h1>
+  <div class="tagline">Write a prompt and pick a model. The meter finds every deliverable you asked for — 3 banners, a 30-second video, a 5-slide deck, whatever mix — counts each one, and adds it all up into one total estimate.</div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="panel-label">Your prompt</div>
+      <textarea id="promptInput" placeholder="Paste or write the prompt you want to send...">Design 3 promotional banners for our summer sale, a 30 second video teaser, and a short 5-slide PowerPoint deck summarizing the campaign.</textarea>
+
+      <div class="provider-group" id="modelPicker"></div>
+
+      <div class="asset-box">
+        <div class="asset-box-title">Detected deliverables</div>
+        <div id="assetList"></div>
+        <div class="asset-total-row" id="assetTotalRow"></div>
+        <div class="capability-warn" id="capabilityWarn" style="display:none;"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-label">Cost meter — <span id="modelNameLabel">Claude Sonnet 5</span></div>
+      <div class="gauge-wrap">
+        <svg id="gaugeSvg" viewBox="0 0 220 130" width="220" height="130"></svg>
+        <div class="gauge-caption" id="gaugeCaption">Where this model sits from cheapest to priciest on this exact request</div>
+      </div>
+      <div class="odometer-label">Input tokens</div>
+      <div class="odometer" id="odometer"></div>
+      <div class="cost-figure">
+        <div class="amount" id="totalCost">$0.0000</div>
+        <div class="per-call">estimated cost for this one call</div>
+      </div>
+      <div class="breakdown" id="breakdown"></div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px;">
+    <div class="panel-label">Same request, every model</div>
+    <div id="compareList"></div>
+  </div>
+
+  <div class="footnote">
+    Token counts and output sizes are estimated, not run through each vendor's real tokenizer or generation pipeline — treat every number here as directional. Text prices are standard non-batch, non-cached API rates as of July 2026 — verify against each provider's pricing page before budgeting. Image and video figures use one representative output-token rate ($30 per 1M tokens) applied across providers for comparability; real per-provider image/video billing varies and is often not token-based at all. Quantity detection understands digits and spelled-out numbers one through ten (e.g. "3 banners" or "three banners") — larger spelled-out numbers may be missed, so check the editable count next to each row. The 🖼️ / 🎥 badges mark general image/video generation ability and may not reflect every product surface or plan.
+  </div>
+</div>
+
+<script>
+const MODELS = [
+  {id:'claude-fable-5',       name:'Claude Fable 5',         provider:'Anthropic', in:10.00, out:50.00, mult:1.30, tier:'complex', imageGen:false, videoGen:false},
+  {id:'claude-opus-4-8',      name:'Claude Opus 4.8',        provider:'Anthropic', in:5.00,  out:25.00, mult:1.30, tier:'complex', imageGen:false, videoGen:false},
+  {id:'claude-opus-4-7',      name:'Claude Opus 4.7',        provider:'Anthropic', in:5.00,  out:25.00, mult:1.30, tier:'complex', imageGen:false, videoGen:false},
+  {id:'claude-opus-4-6',      name:'Claude Opus 4.6',        provider:'Anthropic', in:5.00,  out:25.00, mult:1.00, tier:'complex', imageGen:false, videoGen:false},
+  {id:'claude-opus-3',        name:'Claude Opus 3',          provider:'Anthropic', in:15.00, out:75.00, mult:1.00, tier:'complex', imageGen:false, videoGen:false},
+  {id:'claude-sonnet-5',      name:'Claude Sonnet 5',        provider:'Anthropic', in:2.00,  out:10.00, mult:1.30, tier:'medium',  imageGen:false, videoGen:false},
+  {id:'claude-sonnet-4-6',    name:'Claude Sonnet 4.6',      provider:'Anthropic', in:3.00,  out:15.00, mult:1.00, tier:'medium',  imageGen:false, videoGen:false},
+  {id:'claude-haiku-4-5',     name:'Claude Haiku 4.5',       provider:'Anthropic', in:1.00,  out:5.00,  mult:1.00, tier:'simple',  imageGen:false, videoGen:false},
+  {id:'gpt-5-5',              name:'GPT-5.5',                provider:'OpenAI',    in:5.00,  out:30.00, mult:1.00, tier:'complex', imageGen:true,  videoGen:true},
+  {id:'gpt-5-4',              name:'GPT-5.4',                provider:'OpenAI',    in:2.50,  out:15.00, mult:1.00, tier:'medium',  imageGen:true,  videoGen:false},
+  {id:'gpt-5-4-nano',         name:'GPT-5.4 Nano',           provider:'OpenAI',    in:0.20,  out:1.25,  mult:1.00, tier:'simple',  imageGen:false, videoGen:false},
+  {id:'gemini-3-1-pro',       name:'Gemini 3.1 Pro',         provider:'Google',    in:2.00,  out:12.00, mult:1.00, tier:'complex', imageGen:true,  videoGen:true},
+  {id:'gemini-3-5-flash',     name:'Gemini 3.5 Flash',       provider:'Google',    in:1.50,  out:9.00,  mult:1.00, tier:'medium',  imageGen:true,  videoGen:false},
+  {id:'gemini-2-5-flash-lite',name:'Gemini 2.5 Flash-Lite',  provider:'Google',    in:0.10,  out:0.40,  mult:1.00, tier:'simple',  imageGen:false, videoGen:false},
+];
+
+const IMAGE_TOKENS_PER_UNIT = 1290;
+const IMAGE_RATE_PER_M = 30;
+const VIDEO_TOKENS_PER_SEC = 5792;
+
+const NUM_WORDS = {a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
+
+let selectedModelId = 'claude-sonnet-5';
+let overrides = {}; // type -> manual qty override, reset when prompt text changes
+
+function estimateTokens(text, mult){
+  if(!text) return 0;
+  const chars = text.length;
+  const words = (text.match(/\S+/g)||[]).length;
+  const charEst = chars/4;
+  const wordEst = words*1.3;
+  const base = charEst*0.6 + wordEst*0.4;
+  return Math.max(1, Math.round(base*(mult||1)));
+}
+
+function fmtMoney(v){
+  if(v < 0.01) return '$' + v.toFixed(5);
+  return '$' + v.toFixed(4);
+}
+
+function parseQtyWord(str){
+  if(!str) return 1;
+  str = str.trim().toLowerCase();
+  if(/^\d+$/.test(str)) return parseInt(str,10);
+  return NUM_WORDS[str] || 1;
+}
+
+function sumQuantity(text, pattern){
+  let total = 0, count = 0;
+  const re = new RegExp(pattern, 'gi');
+  let m;
+  while((m = re.exec(text))){
+    total += parseQtyWord(m[1]);
+    count++;
+    if(m.index === re.lastIndex) re.lastIndex++;
+  }
+  return {total, count};
+}
+
+function classifyTaskSize(text){
+  const t = text.toLowerCase();
+  const complexWords = ['code','debug','algorithm','analyze','architecture','agent','refactor','research','dataset','multi-step'];
+  const simpleWords = ['classify','categorize','extract','translate','label','sentiment','one word','one sentence','yes or no'];
+  if(complexWords.some(w=>t.includes(w))) return 900;
+  if(simpleWords.some(w=>t.includes(w))) return 120;
+  return 450;
+}
+
+const NUM_ALT = '(\\d+|a|an|one|two|three|four|five|six|seven|eight|nine|ten)?';
+
+function detectAssets(text){
+  const t = text.toLowerCase();
+  const assets = [];
+
+  const imgSum = sumQuantity(t, NUM_ALT + '\\s*(?:banners?|images?|logos?|posters?|graphics?|illustrations?|icons?|thumbnails?)');
+  if(imgSum.count>0){
+    assets.push({type:'image', qty:Math.max(1,imgSum.total)});
+  }
+
+  const vidSum = sumQuantity(t, NUM_ALT + '\\s*(?:videos?|animations?|clips?|reels?|footage)');
+  if(vidSum.count>0){
+    const durMatches = [...t.matchAll(/(\d+)\s*[- ]?(second|sec|minute|min)s?/g)].map(m=>{
+      let s = parseInt(m[1],10);
+      if(m[2].startsWith('min')) s *= 60;
+      return s;
+    });
+    const avgDur = durMatches.length ? Math.round(durMatches.reduce((a,b)=>a+b,0)/durMatches.length) : 8;
+    assets.push({type:'video', qty:Math.max(1,vidSum.total), seconds:avgDur});
+  }
+
+  const slideCountMatch = t.match(/(\d+)\s*[- ]?slides?/);
+  const slidesPerDeck = slideCountMatch ? parseInt(slideCountMatch[1],10) : 8;
+  const pptxSum = sumQuantity(t, NUM_ALT + '\\s*(?:slide decks?|presentations?|powerpoints?|pptx)');
+  if(pptxSum.count>0 || /\bslides?\b/.test(t)){
+    const decks = pptxSum.count>0 ? Math.max(1,pptxSum.total) : 1;
+    assets.push({type:'pptx', qty:decks, slidesPerDeck});
+  }
+
+  const rowMatch = t.match(/(\d+)\s*rows?/);
+  const rowsPerSheet = rowMatch ? parseInt(rowMatch[1],10) : 30;
+  const excelSum = sumQuantity(t, NUM_ALT + '\\s*(?:spreadsheets?|workbooks?|excel(?: files?| sheets?)?|xlsx|csv files?)');
+  if(excelSum.count>0){
+    assets.push({type:'excel', qty:Math.max(1,excelSum.total), rowsPerSheet});
+  }
+
+  const pageMatch = t.match(/(\d+)\s*[- ]?pages?/);
+  const pagesPerDoc = pageMatch ? parseInt(pageMatch[1],10) : 3;
+  const pdfSum = sumQuantity(t, NUM_ALT + '\\s*(?:pdfs?|reports?|whitepapers?|documents?)');
+  if(pdfSum.count>0){
+    assets.push({type:'pdf', qty:Math.max(1,pdfSum.total), pagesPerDoc});
+  }
+
+  return assets;
+}
+
+function rowsForAssets(assets, promptText){
+  const rows = [];
+  let hasVisual = false;
+
+  assets.forEach(a=>{
+    const qty = overrides[a.type]!=null ? overrides[a.type] : a.qty;
+    if(a.type==='image'){
+      hasVisual = true;
+      rows.push({type:'image', qty, note:qty+' image(s)/banner(s), ~1024x1024 each', tokens:qty*IMAGE_TOKENS_PER_UNIT, costMode:'asset'});
+    } else if(a.type==='video'){
+      hasVisual = true;
+      rows.push({type:'video', qty, note:qty+' video(s) x ~'+a.seconds+'s each', tokens:qty*a.seconds*VIDEO_TOKENS_PER_SEC, costMode:'asset'});
+    } else if(a.type==='pptx'){
+      rows.push({type:'pptx', qty, note:qty+' deck(s) x '+a.slidesPerDeck+' slides', tokens:qty*a.slidesPerDeck*90, costMode:'text'});
+    } else if(a.type==='excel'){
+      rows.push({type:'excel', qty, note:qty+' spreadsheet(s) x ~'+a.rowsPerSheet+' rows', tokens:qty*(a.rowsPerSheet*18+150), costMode:'text'});
+    } else if(a.type==='pdf'){
+      rows.push({type:'pdf', qty, note:qty+' document(s) x ~'+a.pagesPerDoc+' pages', tokens:qty*Math.round(a.pagesPerDoc*300*1.3), costMode:'text'});
+    }
+  });
+
+  if(hasVisual){
+    rows.push({type:'text', qty:1, note:'Short reply text accompanying the visual(s)', tokens:60, costMode:'text', noQty:true});
+  }
+  if(rows.length===0){
+    rows.push({type:'text', qty:1, note:'No file type detected — plain-text reply sized to how involved the ask sounds', tokens:classifyTaskSize(promptText), costMode:'text', noQty:true});
+  }
+  return rows;
+}
+
+function costForRow(row, model){
+  if(row.costMode==='asset'){
+    return (row.tokens/1e6)*IMAGE_RATE_PER_M;
+  }
+  return (row.tokens/1e6)*model.out;
+}
+
+function buildModelPicker(){
+  const el = document.getElementById('modelPicker');
+  const providers = ['Anthropic','OpenAI','Google'];
+  el.innerHTML = '';
+  providers.forEach(p=>{
+    const title = document.createElement('div');
+    title.className='provider-title';
+    title.textContent = p;
+    el.appendChild(title);
+    const row = document.createElement('div');
+    row.className='pill-row';
+    MODELS.filter(m=>m.provider===p).forEach(m=>{
+      const pill = document.createElement('button');
+      pill.className = 'pill' + (m.id===selectedModelId ? ' active':'');
+      let badges = '';
+      if(m.imageGen) badges += '<span class="badge-icon">🖼️</span>';
+      if(m.videoGen) badges += '<span class="badge-icon">🎥</span>';
+      pill.innerHTML = m.name + badges;
+      pill.onclick = ()=>{ selectedModelId = m.id; buildModelPicker(); render(); };
+      row.appendChild(pill);
+    });
+    el.appendChild(row);
+  });
+}
+
+function drawGauge(pct, hex){
+  const svg = document.getElementById('gaugeSvg');
+  const cx=110, cy=110, r=90;
+  const startAngle = Math.PI;
+  const endAngle = 0;
+  const angle = startAngle + (endAngle-startAngle)*pct;
+  const needleX = cx + r*0.8*Math.cos(angle);
+  const needleYraw = cy - r*0.8*Math.sin(angle);
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#9FD356"/>
+        <stop offset="55%" stop-color="#FF7A45"/>
+        <stop offset="100%" stop-color="#FF5D5D"/>
+      </linearGradient>
+    </defs>
+    <path d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="#2A3338" stroke-width="14" stroke-linecap="round"/>
+    <path d="M ${cx-r} ${cy} A ${r} ${r} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="url(#gaugeGrad)" stroke-width="14" stroke-linecap="round"
+      stroke-dasharray="${Math.PI*r}" stroke-dashoffset="${Math.PI*r*(1-pct)}"/>
+    <line x1="${cx}" y1="${cy}" x2="${needleX.toFixed(1)}" y2="${needleYraw.toFixed(1)}" stroke="${hex}" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="${cx}" cy="${cy}" r="6" fill="${hex}"/>
+    <text x="${cx-r}" y="${cy+18}" fill="#8A97A0" font-size="10" font-family="IBM Plex Mono, monospace">cheapest</text>
+    <text x="${cx+r-42}" y="${cy+18}" fill="#8A97A0" font-size="10" font-family="IBM Plex Mono, monospace">priciest</text>
+  `;
+}
+
+function buildOdometer(count, containerId){
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  const str = String(count);
+  for(const ch of str){
+    const d = document.createElement('div');
+    d.className='digit';
+    d.textContent = ch;
+    el.appendChild(d);
+  }
+}
+
+function currentModel(){
+  return MODELS.find(m=>m.id===selectedModelId);
+}
+
+function totalForModel(model, promptText, assets){
+  const inTokens = estimateTokens(promptText, model.mult);
+  const inCost = (inTokens/1e6)*model.in;
+  const rows = rowsForAssets(assets, promptText);
+  let textCost = 0, assetCost = 0;
+  rows.forEach(r=>{
+    const c = costForRow(r, model);
+    if(r.costMode==='asset') assetCost += c; else textCost += c;
+  });
+  return {inTokens, inCost, textCost, assetCost, total: inCost+textCost+assetCost, rows};
+}
+
+function render(){
+  const promptText = document.getElementById('promptInput').value;
+  const model = currentModel();
+  document.getElementById('modelNameLabel').textContent = model.name;
+
+  const assets = detectAssets(promptText);
+  const rows = rowsForAssets(assets, promptText);
+
+  const listEl = document.getElementById('assetList');
+  listEl.innerHTML = '';
+  let hasImage=false, hasVideo=false, totalAssetTokens=0, totalTextTokens=0, totalCostAll=0;
+
+  rows.forEach(r=>{
+    const cost = costForRow(r, model);
+    totalCostAll += cost;
+    if(r.costMode==='asset') totalAssetTokens += r.tokens; else totalTextTokens += r.tokens;
+    if(r.type==='image') hasImage=true;
+    if(r.type==='video') hasVideo=true;
+
+    const rowEl = document.createElement('div');
+    rowEl.className='asset-row';
+    const qtyHtml = r.noQty ? '' :
+      `<span class="asset-qty">qty <input type="number" min="1" value="${r.qty}" data-type="${r.type}"></span>`;
+    rowEl.innerHTML = `
+      <span class="asset-type-badge">${r.type}</span>
+      <span class="asset-note">${r.note}</span>
+      ${qtyHtml}
+      <span class="asset-tokens">${r.tokens.toLocaleString()} tok</span>
+      <span class="asset-cost">${fmtMoney(cost)}</span>
+    `;
+    listEl.appendChild(rowEl);
+  });
+
+  listEl.querySelectorAll('input[data-type]').forEach(inp=>{
+    inp.addEventListener('input', (e)=>{
+      const v = parseInt(e.target.value,10);
+      overrides[e.target.dataset.type] = (isNaN(v)||v<1) ? 1 : v;
+      render();
+    });
+  });
+
+  const inTokensNow = estimateTokens(promptText, model.mult);
+  const inCostNow = (inTokensNow/1e6)*model.in;
+  document.getElementById('assetTotalRow').innerHTML =
+    `<span>Output total</span><span>${(totalAssetTokens+totalTextTokens).toLocaleString()} tok &nbsp; ${fmtMoney(totalCostAll)}</span>`;
+
+  const capWarn = document.getElementById('capabilityWarn');
+  if(hasImage && !model.imageGen){
+    capWarn.style.display='block';
+    capWarn.textContent = model.name + " isn't flagged as image-capable — the image line above is shown for comparison, but you'd likely need a 🖼️ model to actually generate it.";
+  } else if(hasVideo && !model.videoGen){
+    capWarn.style.display='block';
+    capWarn.textContent = model.name + " isn't flagged as video-capable — the video line above is shown for comparison, but you'd likely need a 🎥 model to actually generate it.";
+  } else {
+    capWarn.style.display='none';
+  }
+
+  buildOdometer(inTokensNow, 'odometer');
+  const grandTotal = inCostNow + totalCostAll;
+  document.getElementById('totalCost').textContent = fmtMoney(grandTotal);
+
+  const bkEl = document.getElementById('breakdown');
+  let bkRows = '<div class="breakdown-row"><span>Input</span><b>'+fmtMoney(inCostNow)+'</b></div>';
+  bkRows += '<div class="breakdown-row"><span>Text output (est.)</span><b>'+fmtMoney(rows.filter(r=>r.costMode==='text').reduce((s,r)=>s+costForRow(r,model),0))+'</b></div>';
+  if(totalAssetTokens>0){
+    bkRows += '<div class="breakdown-row"><span>Image/video generation (est.)</span><b>'+fmtMoney(rows.filter(r=>r.costMode==='asset').reduce((s,r)=>s+costForRow(r,model),0))+'</b></div>';
+  }
+  bkEl.innerHTML = bkRows;
+
+  const allResults = MODELS.map(m=>totalForModel(m, promptText, assets));
+  const allCosts = allResults.map(r=>r.total);
+  const min = Math.min(...allCosts), max = Math.max(...allCosts);
+  const pct = max>min ? (grandTotal-min)/(max-min) : 0;
+  const hex = pct<0.33 ? '#9FD356' : (pct<0.66 ? '#FF7A45' : '#FF5D5D');
+  drawGauge(pct, hex);
+
+  const compareEl = document.getElementById('compareList');
+  compareEl.innerHTML = '';
+  const sorted = MODELS.map((m,i)=>({m, cost:allCosts[i]})).sort((a,b)=>a.cost-b.cost);
+  const maxCost = sorted[sorted.length-1].cost || 1;
+  sorted.forEach(({m,cost})=>{
+    const active = m.id===selectedModelId;
+    let badges = '';
+    if(m.imageGen) badges += '🖼️';
+    if(m.videoGen) badges += '🎥';
+    const row = document.createElement('div');
+    row.className='compare-row';
+    row.innerHTML = `
+      <div class="compare-name ${active?'active':''}">${m.name} ${badges}</div>
+      <div class="compare-bar-bg"><div class="compare-bar" style="width:${Math.max(3,(cost/maxCost)*100)}%; background:${active?'#4FD1C5':'#3A454B'};"></div></div>
+      <div class="compare-cost ${active?'active':''}">${fmtMoney(cost)}</div>
+    `;
+    compareEl.appendChild(row);
+  });
+}
+
+document.getElementById('promptInput').addEventListener('input', ()=>{ overrides = {}; render(); });
+
+buildModelPicker();
+render();
+</script>
+</body>
+</html>
